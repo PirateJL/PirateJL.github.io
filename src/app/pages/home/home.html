@@ -1,0 +1,49 @@
+<section app-hero nextId="treasure"></section>
+
+<section class="section" id="treasure" aria-labelledby="treasure-title">
+  <div class="container">
+    <header
+      app-section-heading
+      [eyebrow]="'portfolio.eyebrow' | translate"
+      [title]="'portfolio.title' | translate"
+      titleId="treasure-title"
+    >
+      <div class="lead" [innerHTML]="'portfolio.summary' | translate"></div>
+    </header>
+    <ul app-project-grid [projects]="featured"></ul>
+    <p class="more-link">
+      <a class="btn btn-ghost" [routerLink]="'portfolio/' | langPath">{{ 'portfolio.seeAll' | translate }}</a>
+    </p>
+  </div>
+</section>
+
+<div class="container"><hr class="rope" /></div>
+
+<section class="section" aria-labelledby="captain-title">
+  <div class="container split">
+    <div>
+      <header
+        app-section-heading
+        [eyebrow]="'about.eyebrow' | translate"
+        [title]="'about.title' | translate"
+        titleId="captain-title"
+      ></header>
+      <div class="prose" [innerHTML]="'about.summary' | translate"></div>
+      <p>
+        <a class="btn btn-ghost" [routerLink]="'about/' | langPath">{{ 'about.more' | translate }}</a>
+      </p>
+    </div>
+    <figure app-tag-sphere></figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="bottle-title">
+  <div class="container">
+    <div class="cta-band parchment">
+      <h2 id="bottle-title">{{ 'contact.eyebrow' | translate }}</h2>
+      <!-- prettier-ignore -->
+      <p>{{ 'contact.teaser' | translate }}</p>
+      <a class="btn" [routerLink]="'contact/' | langPath">{{ 'hero.ctaContact' | translate }}</a>
+    </div>
+  </div>
+</section>

@@ -4,7 +4,7 @@
   </a>
 </p>
 
-An original, Caribbean-pirate-themed portfolio that presents my projects. It is a static, bilingual (English / French) site built with [Astro](https://astro.build) and TypeScript.
+An original, Caribbean-pirate-themed portfolio that presents my projects. It is a static, bilingual (English / French) site built with [Angular](https://angular.dev) 21: standalone components, signals, [ngx-translate](https://ngx-translate.org) and build-time pre-rendering.
 
 ## Live
 
@@ -12,25 +12,28 @@ Portfolio is live here: https://piratejl.github.io
 
 ## Development
 
-Requirements: Node.js 22.23.4 or later (Astro 7).
+Requirements: Node.js 20.19, 22.12 or 24 and later.
 
 ```sh
 npm install
-npm run dev       # dev server on http://127.0.0.1:8000
-npm run build     # type check, then build into dist/
-npm run preview   # serve dist/ on http://127.0.0.1:8000
-npm run lint      # ESLint + Prettier check
-npm test          # build, then run the Playwright tests
-./deploy.sh       # build and push dist/ to the gh-pages branch
+npm start               # dev server, both languages: http://127.0.0.1:8000/ (/en/, /fr/)
+npm run build           # optimize images, pre-render every page into dist/
+npm run preview         # build, then serve dist/ like GitHub Pages
+npm run serve:dist      # serve dist/ like GitHub Pages on http://127.0.0.1:8000
+npm run lint            # ESLint (angular-eslint) + Prettier check
+npm test                # build, then run the Playwright tests
+./deploy.sh             # build and push dist/ to the gh-pages branch
 ```
 
 Before the first `npm test`, install the test browser once: `npx playwright install chromium`.
+
+Translations live in `public/i18n/en.json` and `public/i18n/fr.json`. The tests fail if the two files do not have the same keys, or if the code uses a key that does not exist.
 
 ## Acknowledgement
 
 The first design of the site was heavily influenced by <a href="https://jacekjeznach.com/">Jacek Jeznach</a>.
 
-The 3D tag sphere uses [TagCanvas](https://www.goat1000.com/tagcanvas.php) by Graham Breach (LGPL-3.0). Fonts: [Pirata One](https://fonts.google.com/specimen/Pirata+One) and [Alegreya](https://fonts.google.com/specimen/Alegreya) (SIL Open Font License). Social icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
+Translations use [ngx-translate](https://github.com/ngx-translate/core) (MIT). The 3D tag sphere uses [TagCanvas](https://www.goat1000.com/tagcanvas.php) by Graham Breach (LGPL-3.0). Fonts: [Pirata One](https://fonts.google.com/specimen/Pirata+One) and [Alegreya](https://fonts.google.com/specimen/Alegreya) (SIL Open Font License). Social icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
 
 ## Permissions
 

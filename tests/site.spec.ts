@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import en from '../src/i18n/en.json' with { type: 'json' };
-import fr from '../src/i18n/fr.json' with { type: 'json' };
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const locales = ['en', 'fr'] as const;
 const pages = ['', 'about/', 'skills/', 'portfolio/', 'contact/', 'projects/isales-pro/'];
@@ -15,8 +15,68 @@ function trackErrors(page: Page): string[] {
   return errors;
 }
 
-test('en.json and fr.json have the same keys', () => {
-  expect(Object.keys(fr).sort()).toEqual(Object.keys(en).sort());
+/** `{ a: { b: 'x' } }` → `{ 'a.b': 'x' }` */
+function flatten(object: Record<string, unknown>, prefix = ''): Record<string, string> {
+  return Object.entries(object).reduce<Record<string, string>>((flat, [key, value]) => {
+    const path = prefix ? `${prefix}.${key}` : key;
+    return typeof value === 'object' && value !== null
+      ? { ...flat, ...flatten(value as Record<string, unknown>, path) }
+      : { ...flat, [path]: String(value) };
+  }, {});
+}
+
+const translations = Object.fromEntries(
+  locales.map((lang) => [lang, flatten(JSON.parse(readFileSync(`public/i18n/${lang}.json`, 'utf8')))]),
+) as Record<(typeof locales)[number], Record<string, string>>;
+
+/**
+ * Every single-quoted string in src/app that looks like a translation key (`'nav.home'`).
+ * Keys are always single-quoted (Prettier); double quotes are template expressions such as "project.title".
+ */
+function keysUsedInCode(): Set<string> {
+  const roots = Object.keys(JSON.parse(readFileSync('public/i18n/en.json', 'utf8')));
+  const pattern = new RegExp(`'((?:${roots.join('|')})\\.[\\w.]+)'`, 'g');
+  const files = (readdirSync('src/app', { recursive: true }) as string[]).filter((f) =>
+    /\.(ts|html)$/.test(f),
+  );
+  const used = new Set<string>();
+  for (const file of files) {
+    for (const match of readFileSync(join('src/app', file), 'utf8').matchAll(pattern)) used.add(match[1]);
+  }
+  return used;
+}
+
+test.describe('translation files', () => {
+  test('en.json and fr.json have the same keys', () => {
+    expect(Object.keys(translations.fr).sort()).toEqual(Object.keys(translations.en).sort());
+  });
+
+  test('fr.json uses the same placeholders as en.json', () => {
+    for (const [key, english] of Object.entries(translations.en)) {
+      const placeholders = (text: string) => (text.match(/{{\s*\w+\s*}}/g) ?? []).sort();
+      expect(placeholders(translations.fr[key] ?? ''), key).toEqual(placeholders(english));
+    }
+  });
+
+  test('every key used in the code exists, and every key is used', () => {
+    const used = keysUsedInCode();
+    const defined = new Set(Object.keys(translations.en));
+    expect(
+      [...used].filter((key) => !defined.has(key)),
+      'missing from en.json',
+    ).toEqual([]);
+    expect(
+      [...defined].filter((key) => !used.has(key)),
+      'unused in the code',
+    ).toEqual([]);
+  });
+});
+
+test('each language build is translated', async ({ page }) => {
+  await page.goto('/fr/');
+  await expect(page.getByRole('heading', { name: 'Le coffre au trésor' })).toBeVisible();
+  await page.goto('/en/');
+  await expect(page.getByRole('heading', { name: 'The Treasure Chest' })).toBeVisible();
 });
 
 for (const locale of locales) {
@@ -97,11 +157,20 @@ test('unknown URLs get the 404 page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Lost at sea');
 });
 
-test('language switch keeps the current page', async ({ page }) => {
+test('language switch keeps the current page, without a full reload', async ({ page }) => {
+  const errors = trackErrors(page);
   await page.goto('/en/skills/');
+  await page.evaluate(() => ((window as unknown as { marker: boolean }).marker = true));
   await page.getByRole('link', { name: 'Lire en français' }).click();
   await expect(page).toHaveURL(/\/fr\/skills\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('heading', { level: 1, name: 'Compétences & Expérience' })).toBeVisible();
+  await expect(page).toHaveTitle('Compétences · Jean-Laurent Duzant');
+  expect(await page.evaluate(() => (window as unknown as { marker?: boolean }).marker)).toBe(true);
+  await page.getByRole('link', { name: 'Read in English' }).click();
+  await expect(page).toHaveURL(/\/en\/skills\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Skills & Experience' })).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test('animation switch is remembered', async ({ page }) => {
@@ -166,4 +235,17 @@ test('contact form builds a mailto link with the letter', async ({ page }) => {
   expect(body).toContain('My name is Anne Bonny, my e-mail address is anne@example.com');
   expect(body).toContain('a new ship.');
   expect(body).toContain('Ahoy!');
+});
+
+test('menu links navigate inside the app without a full reload', async ({ page }) => {
+  await page.goto('/en/');
+  await page.evaluate(() => ((window as unknown as { marker: boolean }).marker = true));
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Skills' })
+    .click();
+  await expect(page).toHaveURL(/\/en\/skills\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Skills & Experience' })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { marker?: boolean }).marker)).toBe(true);
+  await expect(page).toHaveTitle('Skills · Jean-Laurent Duzant');
 });

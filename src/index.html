@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-motion="running">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Runs before first paint: enables JS-only styles and restores the animation preference.
+      (function () {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let motion = null;
+        try {
+          motion = localStorage.getItem('motion');
+        } catch {
+          /* Storage can be blocked: fall back to the system setting. */
+        }
+        root.dataset.motion = motion || (reduce ? 'paused' : 'running');
+      })();
+    </script>
+    <title>Jean-Laurent Duzant</title>
+    <meta name="theme-color" content="#050f18" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

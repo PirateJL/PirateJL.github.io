@@ -1,0 +1,76 @@
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LangPathPipe, injectT } from '../../core/language';
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { Seo } from '../../core/seo';
+import { linkLabel, projects } from '../../data/projects';
+import { Carousel } from '../../features/carousel';
+import { Icon } from '../../shared/icon';
+import { TitleText } from '../../shared/title';
+
+@Component({
+  selector: 'app-project-page',
+  imports: [LangPathPipe, TranslatePipe, RouterLink, Carousel, Icon, TitleText],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @let p = project();
+    <section class="section page-header">
+      <div class="container">
+        <a class="back-link" [routerLink]="'portfolio/' | langPath">
+          <app-icon name="arrowLeft" />
+          <span>{{ 'project.back' | translate }}</span>
+        </a>
+        <div class="project-detail">
+          <article class="project-info parchment">
+            <h1 app-title [text]="p.title"></h1>
+            <p class="project-label">{{ p.label | translate }}</p>
+            <ul class="seals">
+              @for (tag of p.tags; track tag) {
+                <li class="seal">{{ tag | translate }}</li>
+              }
+            </ul>
+            <div class="project-description" [innerHTML]="p.description | translate"></div>
+            @if (p.link) {
+              <a class="btn" [href]="p.link" target="_blank" rel="noopener">
+                {{ linkLabel[p.kind] | translate }}
+                <app-icon name="external" />
+              </a>
+            } @else {
+              <p class="project-label">{{ 'project.noLink' | translate }}</p>
+            }
+          </article>
+          <section app-carousel [title]="p.title" [images]="p.gallery"></section>
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class ProjectPage {
+  /** Route parameter, bound by `withComponentInputBinding()`. The route only matches known slugs. */
+  readonly slug = input.required<string>();
+
+  protected readonly linkLabel = linkLabel;
+  protected readonly project = computed(() => {
+    const project = projects.find((p) => p.slug === this.slug());
+    if (!project) throw new Error(`Unknown project "${this.slug()}"`);
+    return project;
+  });
+
+  constructor() {
+    const seo = inject(Seo);
+    const t = injectT();
+    effect(() => {
+      const p = this.project();
+      const text = t(p.description)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      seo.update({
+        path: `projects/${p.slug}/`,
+        title: `${p.title} · Jean-Laurent Duzant`,
+        description: text.length > 160 ? `${text.slice(0, 157)}…` : text,
+      });
+    });
+  }
+}

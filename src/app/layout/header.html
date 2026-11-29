@@ -1,0 +1,89 @@
+<div class="container">
+  <a class="brand" [routerLink]="'' | langPath" (click)="closeMenu()">
+    <app-ship-wheel [monogram]="true" />
+    <span class="brand-text">
+      <span class="brand-name">Jean-Laurent</span>
+      <span class="brand-role">{{ 'role.fullStack' | translate }}</span>
+    </span>
+  </a>
+
+  <nav class="site-nav" id="site-nav" [attr.aria-label]="'nav.label' | translate">
+    <ul>
+      <li>
+        <a
+          [routerLink]="'' | langPath"
+          [attr.aria-current]="isCurrent('') ? 'page' : null"
+          (click)="closeMenu()"
+          >{{ 'nav.home' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="'about/' | langPath"
+          [attr.aria-current]="isCurrent('about') ? 'page' : null"
+          (click)="closeMenu()"
+          >{{ 'nav.about' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="'skills/' | langPath"
+          [attr.aria-current]="isCurrent('skills') ? 'page' : null"
+          (click)="closeMenu()"
+          >{{ 'nav.skills' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="'portfolio/' | langPath"
+          [attr.aria-current]="isCurrent('portfolio') ? 'page' : null"
+          (click)="closeMenu()"
+          >{{ 'nav.portfolio' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          [routerLink]="'contact/' | langPath"
+          [attr.aria-current]="isCurrent('contact') ? 'page' : null"
+          (click)="closeMenu()"
+          >{{ 'nav.contact' | translate }}</a
+        >
+      </li>
+    </ul>
+  </nav>
+
+  <div class="header-tools">
+    @if (switchLink(); as link) {
+      <a
+        class="icon-btn"
+        [routerLink]="link"
+        [attr.hreflang]="other()"
+        [attr.lang]="other()"
+        [attr.aria-label]="'nav.switchLanguage' | translate"
+        [title]="'nav.switchLanguage' | translate"
+        >{{ 'nav.otherLanguageShort' | translate }}</a
+      >
+    }
+    <button
+      class="icon-btn motion-toggle"
+      type="button"
+      [attr.aria-label]="(motion.paused() ? 'motion.play' : 'motion.pause') | translate"
+      [title]="(motion.paused() ? 'motion.play' : 'motion.pause') | translate"
+      (click)="motion.toggle()"
+    >
+      <app-icon name="pause" class="icon-pause" />
+      <app-icon name="play" class="icon-play" />
+    </button>
+    <button
+      class="icon-btn menu-toggle"
+      type="button"
+      aria-controls="site-nav"
+      [attr.aria-expanded]="open()"
+      [attr.aria-label]="'nav.menu' | translate"
+      [title]="'nav.menu' | translate"
+      (click)="toggleMenu()"
+    >
+      <app-icon name="menu" />
+    </button>
+  </div>
+</div>

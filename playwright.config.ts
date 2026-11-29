@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 8000;
+// Its own port, so a dev server on 8000 is never tested by mistake.
+const PORT = 4321;
 
-/** Tests run against the production build (`npm test` builds first). */
+/** Tests run against the production build in dist/ (`npm test` builds first), served like GitHub Pages. */
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
@@ -14,9 +15,9 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `npx astro preview --host 127.0.0.1 --port ${PORT}`,
+    command: `npx http-server dist -a 127.0.0.1 -p ${PORT} -c-1 --silent`,
     url: `http://127.0.0.1:${PORT}/en/`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });
