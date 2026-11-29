@@ -1,0 +1,63 @@
+---
+import Carousel from '../../../components/Carousel.astro';
+import Icon from '../../../components/Icon.astro';
+import Title from '../../../components/Title.astro';
+import { linkLabel, projects, type Project } from '../../../data/projects';
+import { localePath, locales, useTranslations, type Locale } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    projects.map((project) => ({ params: { locale, slug: project.slug }, props: { project } })),
+  );
+}
+
+interface Props {
+  project: Project;
+}
+
+const locale = Astro.params.locale as Locale;
+const { project } = Astro.props;
+const t = useTranslations(locale);
+const description = t(project.description)
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+---
+
+<Base
+  locale={locale}
+  path={`projects/${project.slug}/`}
+  title={`${project.title} · ${t('meta.siteName')}`}
+  description={description.length > 160 ? `${description.slice(0, 157)}…` : description}
+>
+  <section class="section page-header">
+    <div class="container">
+      <a class="back-link" href={localePath(locale, 'portfolio/')}>
+        <Icon name="arrowLeft" />
+        {t('project.back')}
+      </a>
+      <div class="project-detail">
+        <article class="project-info parchment">
+          <Title as="h1" text={project.title} />
+          <p class="project-label">{t(project.label)}</p>
+          <ul class="seals">
+            {project.tags.map((tag) => (
+              <li class="seal">{t(tag)}</li>
+            ))}
+          </ul>
+          <div class="project-description" set:html={t(project.description)} />
+          {project.link ? (
+            <a class="btn" href={project.link} target="_blank" rel="noopener">
+              {t(linkLabel[project.kind])}
+              <Icon name="external" />
+            </a>
+          ) : (
+            <p class="project-label">{t('project.noLink')}</p>
+          )}
+        </article>
+        <Carousel locale={locale} title={project.title} images={project.gallery} />
+      </div>
+    </div>
+  </section>
+</Base>

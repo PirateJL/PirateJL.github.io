@@ -1,0 +1,32 @@
+---
+/**
+ * Heading whose letters wobble on hover.
+ * Screen readers get the plain text; the letter spans are aria-hidden.
+ * Words stay unbroken (each word is a nowrap group).
+ */
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+  text: string;
+  class?: string;
+  id?: string;
+}
+
+const { as: Tag = 'h2', text, class: className, id } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<Tag class={className} id={id}>
+  <span class="sr-only">{text}</span>
+  <span class="title-letters" aria-hidden="true">
+    {words.map((word, wordIndex) => (
+      <>
+        <span style="white-space: nowrap; display: inline-block;">
+          {[...word].map((char) => (
+            <span class="glyph">{char}</span>
+          ))}
+        </span>
+        {wordIndex < words.length - 1 && <span class="space"> </span>}
+      </>
+    ))}
+  </span>
+</Tag>

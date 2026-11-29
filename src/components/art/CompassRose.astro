@@ -1,0 +1,31 @@
+---
+/** Decorative compass rose. Each point has a light and a dark half for a 3D look. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const main = [0, 90, 180, 270];
+const minor = [45, 135, 225, 315];
+---
+
+<svg class={className} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor">
+    <circle cx="100" cy="100" r="96" stroke-width="2" />
+    <circle cx="100" cy="100" r="88" stroke-width="1" stroke-dasharray="2 5" />
+    <circle cx="100" cy="100" r="62" stroke-width="1.5" />
+  </g>
+  {minor.map((angle) => (
+    <g transform={`rotate(${angle} 100 100)`}>
+      <polygon points="100,30 107,100 100,100" fill="currentColor" opacity="0.55" />
+      <polygon points="100,30 93,100 100,100" fill="currentColor" opacity="0.3" />
+    </g>
+  ))}
+  {main.map((angle) => (
+    <g transform={`rotate(${angle} 100 100)`}>
+      <polygon points="100,6 111,100 100,100" fill="currentColor" />
+      <polygon points="100,6 89,100 100,100" fill="currentColor" opacity="0.55" />
+    </g>
+  ))}
+  <circle cx="100" cy="100" r="9" fill="currentColor" />
+</svg>

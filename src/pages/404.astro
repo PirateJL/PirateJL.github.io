@@ -1,0 +1,38 @@
+---
+import ShipWheel from '../components/art/ShipWheel.astro';
+import { useTranslations } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+/** GitHub Pages serves this file for every unknown URL, so it is bilingual. */
+const en = useTranslations('en');
+const fr = useTranslations('fr');
+---
+
+<Base
+  locale="en"
+  path=""
+  alternates={false}
+  title={`${en('notFound.title')} · 404`}
+  description={en('notFound.text')}
+>
+  <section class="lost">
+    <div class="container">
+      <ShipWheel />
+      <h1>{en('notFound.title')}</h1>
+      <p class="lead" style="margin-inline: auto;">
+        {en('notFound.text')}
+      </p>
+      <p class="lead" style="margin-inline: auto;" lang="fr">
+        {fr('notFound.title')} : {fr('notFound.text')}
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="/en/" hreflang="en">
+          {en('notFound.back')}
+        </a>
+        <a class="btn btn-ghost" href="/fr/" hreflang="fr" lang="fr">
+          {fr('notFound.back')}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,47 @@
+---
+import { localePath, useTranslations, type Locale } from '../i18n';
+import CompassRose from './art/CompassRose.astro';
+import Ship from './art/Ship.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  /** Id of the section the scroll hint points to. */
+  nextId: string;
+}
+
+const { locale, nextId } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <CompassRose class="hero-compass" />
+  <div class="container hero-content">
+    <p class="hero-ahoy">{t('hero.ahoy')}</p>
+    <h1 id="hero-title">
+      {t('hero.iam')}
+      <br />
+      <span class="accent">{t('role.fullStack')}</span>
+    </h1>
+    <p class="hero-specialty">{t('hero.specialty')}</p>
+    <div class="btn-row">
+      <a class="btn" href={localePath(locale, 'contact/')}>
+        <Icon name="bottle" />
+        {t('hero.ctaContact')}
+      </a>
+      <a class="btn btn-ghost" href={localePath(locale, 'portfolio/')}>
+        {t('hero.ctaWork')}
+      </a>
+    </div>
+  </div>
+  <Ship class="hero-ship" />
+  <div class="waves" aria-hidden="true">
+    <div class="wave wave-back"></div>
+    <div class="wave wave-mid"></div>
+    <div class="wave wave-front"></div>
+  </div>
+  <a class="scroll-hint" href={`#${nextId}`}>
+    {t('hero.scroll')}
+    <Icon name="arrowDown" />
+  </a>
+</section>

@@ -1,0 +1,35 @@
+---
+import { technologies } from '../data/career';
+import { useTranslations, type Locale } from '../i18n';
+
+/**
+ * 3D tag sphere (TagCanvas, LGPL, loaded from /vendor). The list is real HTML:
+ * it shows as chips when the canvas cannot start or JavaScript is off.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+---
+
+<figure class="tag-sphere" data-tag-sphere>
+  <canvas id="tag-sphere-canvas" width="500" height="500" aria-hidden="true"></canvas>
+  <ul class="tag-list" id="tag-sphere-list">
+    {technologies.map((tech) => (
+      <li>
+        <a href={tech.url} target="_blank" rel="noopener" data-weight={tech.weight}>
+          {tech.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <figcaption class="tag-sphere-hint">
+    {t('about.sphereTitle')} · {t('about.sphereHint')}
+  </figcaption>
+</figure>
+
+<script>
+  import { initTagSphere } from '../scripts/tag-sphere';
+  initTagSphere();
+</script>

@@ -1,0 +1,28 @@
+---
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { projects } from '../../data/projects';
+import { localeStaticPaths, useTranslations, type Locale } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+---
+
+<Base
+  locale={locale}
+  path="portfolio/"
+  title={`${t('portfolio.title')} · ${t('meta.siteName')}`}
+  description={t('meta.portfolioDescription')}
+>
+  <section class="section page-header">
+    <div class="container">
+      <SectionHeading as="h1" eyebrow={t('portfolio.eyebrow')} title={t('portfolio.title')}>
+        <div class="lead" set:html={t('portfolio.intro')} />
+      </SectionHeading>
+      <ProjectGrid locale={locale} projects={projects} headingLevel="h2" />
+    </div>
+  </section>
+</Base>

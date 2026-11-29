@@ -1,0 +1,64 @@
+---
+import Hero from '../../components/Hero.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import TagSphere from '../../components/TagSphere.astro';
+import { projects } from '../../data/projects';
+import { localePath, localeStaticPaths, useTranslations, type Locale } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const featured = projects.slice(0, 6);
+---
+
+<Base locale={locale} path="" title={t('meta.homeTitle')} description={t('meta.homeDescription')}>
+  <Hero locale={locale} nextId="treasure" />
+
+  <section class="section" id="treasure" aria-labelledby="treasure-title">
+    <div class="container">
+      <SectionHeading eyebrow={t('portfolio.eyebrow')} title={t('portfolio.title')} id="treasure-title">
+        <div class="lead" set:html={t('portfolio.summary')} />
+      </SectionHeading>
+      <ProjectGrid locale={locale} projects={featured} />
+      <p style="margin-top: 2rem;">
+        <a class="btn btn-ghost" href={localePath(locale, 'portfolio/')}>
+          {t('portfolio.seeAll')}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <hr class="rope" />
+  </div>
+
+  <section class="section" aria-labelledby="captain-title">
+    <div class="container split">
+      <div>
+        <SectionHeading eyebrow={t('about.eyebrow')} title={t('about.title')} id="captain-title" />
+        <div class="prose" set:html={t('about.summary')} />
+        <p>
+          <a class="btn btn-ghost" href={localePath(locale, 'about/')}>
+            {t('about.more')}
+          </a>
+        </p>
+      </div>
+      <TagSphere locale={locale} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="bottle-title">
+    <div class="container">
+      <div class="cta-band parchment">
+        <h2 id="bottle-title">{t('contact.eyebrow')}</h2>
+        <p>{t('contact.teaser')}</p>
+        <a class="btn" href={localePath(locale, 'contact/')}>
+          {t('hero.ctaContact')}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
