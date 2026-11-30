@@ -1,5 +1,5 @@
-import { imageEntry } from './images';
-import type { Technology } from './technologies';
+import { imageEntry, isSvg } from './images';
+import type { Service, Technology } from './technologies';
 
 export type ProjectKind = 'web' | 'mobile' | 'package';
 
@@ -11,9 +11,13 @@ export interface Project {
   tags: string[];
   /** What the project is built with. It feeds the tag sphere sizes and the skill tier evidence. */
   stack: Technology[];
+  /** Third-party services the project connects to. They are not in the tag sphere. */
+  integrations?: Service[];
   kind: ProjectKind;
   /** External link (site, store page, package). Absent when the project is not public yet. */
   link?: string;
+  /** Public source code repository. */
+  source?: string;
   /** Translation key of an HTML text, rendered with [innerHTML]. */
   description: string;
   /** Image keys: `<slug>/<file>` in images/projects/. */
@@ -138,6 +142,7 @@ export const projects: Project[] = [
     ],
     kind: 'web',
     link: 'https://preview.maarchcourrier.com',
+    source: 'https://labs.maarch.org/maarch/MaarchCourrier',
     description: 'project.desc.maarchCourrier',
     thumbnail: 'maarch-courrier/logo_only.svg',
     gallery: images('maarch-courrier', [
@@ -161,11 +166,11 @@ export const projects: Project[] = [
       'Font Awesome',
       'Ionic',
       'jQuery',
-      'Docaposte',
-      'Yousign',
     ],
+    integrations: ['Docaposte', 'Yousign'],
     kind: 'web',
     link: 'https://preview.maarchparapheur.com',
+    source: 'https://labs.maarch.org/maarch/MaarchParapheur',
     description: 'project.desc.maarchParapheur',
     thumbnail: 'maarch-parapheur/favicon.png',
     gallery: images('maarch-parapheur', [
@@ -182,6 +187,7 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'HTML', 'CSS'],
     kind: 'web',
     link: 'https://piratejl.github.io/Pacman-Web-Game',
+    source: 'https://github.com/PirateJL/Pacman-Web-Game',
     description: 'project.desc.pacman',
     thumbnail: 'pacman/game-intro.png',
     gallery: images('pacman', ['carousel-1.png', 'carousel-2.png', 'carousel-3.png', 'carousel-4.png']),
@@ -194,6 +200,7 @@ export const projects: Project[] = [
     stack: ['TypeScript'],
     kind: 'package',
     link: 'https://www.npmjs.com/package/archetype-ecs-lib',
+    source: 'https://github.com/PirateJL/archetype-ecs-lib',
     description: 'project.desc.archetypeEcsLib',
     thumbnail: 'archetype-ecs-lib/favicon.png',
     gallery: images('archetype-ecs-lib', ['favicon.png', 'image.png']),
@@ -210,6 +217,15 @@ export const projects: Project[] = [
     gallery: images('project-ta', ['classified-stamp.png']),
   },
 ];
+
+/** Share image (og:image) of a project: the first raster image among its thumbnail and gallery. */
+export function shareImage(project: Project): string | undefined {
+  for (const key of [project.thumbnail, ...project.gallery]) {
+    const entry = imageEntry(key);
+    if (!isSvg(entry)) return entry.share;
+  }
+  return undefined;
+}
 
 // Fail at build time (pre-rendering) when an image key has no generated files.
 for (const project of projects) {

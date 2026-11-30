@@ -1,5 +1,6 @@
 // Converts the project images in images/projects/<slug>/ into responsive AVIF + WebP files in
 // public/img/projects/<slug>/ and writes src/app/data/image-manifest.json for the components.
+// It also writes one JPEG per image for social previews (og:image): not every network reads WebP.
 // Incremental: an image is processed again only when its source is newer than its outputs.
 import { copyFile, mkdir, readdir, stat, writeFile } from 'node:fs/promises';
 import { basename, extname, join, relative } from 'node:path';
@@ -13,6 +14,8 @@ const MANIFEST = 'src/app/data/image-manifest.json';
 const WIDTHS = [400, 800, 1200];
 /** Width of the WebP opened by "full size" links. */
 const FULL_WIDTH = 1920;
+/** Width of the JPEG used as the share image (og:image). */
+const SHARE_WIDTH = 1200;
 
 async function listImages(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -73,6 +76,7 @@ for (const source of await listImages(SOURCE_DIR)) {
       { path: join(outDir, `${name}-${w}.webp`), width: w, format: 'webp' },
     ]),
     { path: join(outDir, `${name}-full.webp`), width: fullWidth, format: 'webp' },
+    { path: join(outDir, `${name}-share.jpg`), width: Math.min(width, SHARE_WIDTH), format: 'jpeg' },
   ];
 
   if (
@@ -84,15 +88,28 @@ for (const source of await listImages(SOURCE_DIR)) {
     await Promise.all(
       jobs.map((job) => {
         const pipeline = sharp(source).resize({ width: job.width, withoutEnlargement: true });
-        return job.format === 'avif'
-          ? pipeline.avif({ quality: 55, effort: 3 }).toFile(job.path)
-          : pipeline.webp({ quality: 78 }).toFile(job.path);
+        if (job.format === 'avif') return pipeline.avif({ quality: 55, effort: 3 }).toFile(job.path);
+        if (job.format === 'jpeg') {
+          // JPEG has no transparency: put transparent areas on white.
+          return pipeline
+            .flatten({ background: '#ffffff' })
+            .jpeg({ quality: 80, mozjpeg: true })
+            .toFile(job.path);
+        }
+        return pipeline.webp({ quality: 78 }).toFile(job.path);
       }),
     );
     processed++;
   }
 
-  manifest[key] = { base: urlBase, width, height, widths: uniqueWidths, full: `${urlBase}-full.webp` };
+  manifest[key] = {
+    base: urlBase,
+    width,
+    height,
+    widths: uniqueWidths,
+    full: `${urlBase}-full.webp`,
+    share: `${urlBase}-share.jpg`,
+  };
 }
 
 await writeFile(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);

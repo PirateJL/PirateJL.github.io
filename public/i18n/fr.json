@@ -128,6 +128,7 @@
     },
     "gallery": "Captures d'écran",
     "imageAlt": "{{title}}, capture {{n}}",
+    "integrations": "Connecté à",
     "next": "Image suivante",
     "noLink": "Pas encore de lien public. Ce trésor est encore enterré.",
     "openFull": "Ouvrir l'image {{n}} en taille réelle",
@@ -135,7 +136,8 @@
     "stack": "Construit avec",
     "viewApp": "Voir sur Google Play",
     "viewPackage": "Voir sur npm",
-    "viewSite": "Voir le site"
+    "viewSite": "Voir le site",
+    "viewSource": "Voir le code source"
   },
   "role": {
     "fullStack": "Développeur Full-Stack"

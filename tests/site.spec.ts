@@ -257,6 +257,62 @@ test('the tag sphere sizes tags by project count, and project pages list their s
   await expect(page.getByRole('heading', { level: 2, name: 'Built with' })).toBeVisible();
   await expect(page.locator('.project-stack li').first()).toHaveText('PHP');
   await expect(page.locator('.project-stack li', { hasText: 'Ionic' })).toHaveCount(1);
+
+  // Vendors are integrations, not technologies: on the project page, not in the sphere.
+  await expect(page.getByRole('heading', { level: 2, name: 'Connected to' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Yousign', exact: true })).toHaveAttribute(
+    'href',
+    'https://yousign.com/',
+  );
+  await expect(page.getByRole('link', { name: 'View the source code' })).toHaveAttribute(
+    'href',
+    'https://labs.maarch.org/maarch/MaarchParapheur',
+  );
+  await page.goto('/en/about/');
+  await expect(list.locator('a', { hasText: /^Yousign$/ })).toHaveCount(0);
+});
+
+test('robots.txt and the sitemap list every page in both languages', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Sitemap: https://piratejl.github.io/sitemap.xml');
+
+  const response = await request.get('/sitemap.xml');
+  expect(response.ok()).toBe(true);
+  const sitemap = await response.text();
+  for (const lang of locales) {
+    for (const path of [...pages, 'projects/pacman/']) {
+      expect(sitemap).toContain(`<loc>https://piratejl.github.io/${lang}/${path}</loc>`);
+    }
+  }
+  expect(sitemap).toContain('hreflang="x-default" href="https://piratejl.github.io/en/about/"');
+  expect(sitemap).not.toContain('404');
+});
+
+test('project pages share their own image, and the home page describes the person', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/en/projects/maarch-courrier/');
+  // The thumbnail is an SVG, so the share image is the first raster image of the gallery.
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toBe(
+    'https://piratejl.github.io/img/projects/maarch-courrier/maarch-courrier-admin-share.jpg',
+  );
+  const file = await request.get(image!.replace('https://piratejl.github.io', ''));
+  expect(file.headers()['content-type']).toContain('image/jpeg');
+
+  await page.goto('/en/about/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://piratejl.github.io/img/banner.png',
+  );
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+
+  await page.goto('/fr/');
+  const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(person['@type']).toBe('Person');
+  expect(person.jobTitle).toBe('Développeur back-end');
+  expect(person.sameAs).toContain('https://github.com/PirateJL');
 });
 
 test('the Find me page lists the profiles and the email, without a phone number', async ({ page }) => {

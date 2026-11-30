@@ -881,6 +881,17 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   font-weight: 700;
 }
 
+/* The source link sits on parchment: dark text instead of the gold used on the sea. */
+.project-info .btn-ghost {
+  border-color: var(--gold-deep);
+  color: var(--ink);
+}
+
+.project-info .btn-ghost:hover {
+  color: var(--ink);
+  background: rgb(232 184 74 / 0.25);
+}
+
 .project-description h4 {
   margin-top: 1rem;
   font-size: 1.5rem;

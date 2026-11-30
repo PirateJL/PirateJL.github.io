@@ -4,7 +4,8 @@ import { LangPathPipe, injectT } from '../../core/language';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Seo } from '../../core/seo';
-import { linkLabel, projects } from '../../data/projects';
+import { linkLabel, projects, shareImage } from '../../data/projects';
+import { services } from '../../data/technologies';
 import { Carousel } from '../../features/carousel';
 import { Icon } from '../../shared/icon';
 import { TitleText } from '../../shared/title';
@@ -39,13 +40,34 @@ import { TitleText } from '../../shared/title';
                 }
               </ul>
             }
-            @if (p.link) {
-              <a class="btn" [href]="p.link" target="_blank" rel="noopener">
-                {{ linkLabel[p.kind] | translate }}
-                <app-icon name="external" />
-              </a>
-            } @else {
+            @if (p.integrations; as integrations) {
+              <h2 class="project-stack-title">{{ 'project.integrations' | translate }}</h2>
+              <ul class="project-stack">
+                @for (service of integrations; track service) {
+                  <li>
+                    <a [href]="services[service]" target="_blank" rel="noopener">{{ service }}</a>
+                  </li>
+                }
+              </ul>
+            }
+            @if (!p.link) {
               <p class="project-label">{{ 'project.noLink' | translate }}</p>
+            }
+            @if (p.link || p.source) {
+              <div class="btn-row">
+                @if (p.link) {
+                  <a class="btn" [href]="p.link" target="_blank" rel="noopener">
+                    {{ linkLabel[p.kind] | translate }}
+                    <app-icon name="external" />
+                  </a>
+                }
+                @if (p.source) {
+                  <a class="btn btn-ghost" [href]="p.source" target="_blank" rel="noopener">
+                    {{ 'project.viewSource' | translate }}
+                    <app-icon name="external" />
+                  </a>
+                }
+              </div>
             }
           </article>
           <section app-carousel [title]="p.title" [images]="p.gallery"></section>
@@ -59,6 +81,7 @@ export class ProjectPage {
   readonly slug = input.required<string>();
 
   protected readonly linkLabel = linkLabel;
+  protected readonly services = services;
   protected readonly project = computed(() => {
     const project = projects.find((p) => p.slug === this.slug());
     if (!project) throw new Error(`Unknown project "${this.slug()}"`);
@@ -78,6 +101,7 @@ export class ProjectPage {
         path: `projects/${p.slug}/`,
         title: `${p.title} · Jean-Laurent Duzant`,
         description: text.length > 160 ? `${text.slice(0, 157)}…` : text,
+        image: shareImage(p),
       };
     });
   }

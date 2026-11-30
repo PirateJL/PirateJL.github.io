@@ -3,7 +3,10 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { LangPathPipe, injectT } from '../../core/language';
+import { SITE_URL } from '../../core/locale';
 import { Seo } from '../../core/seo';
+import { jobs, skillTiers } from '../../data/career';
+import { profile, socials } from '../../data/profile';
 import { projects } from '../../data/projects';
 import { Hero } from '../../features/hero';
 import { ProjectGrid } from '../../features/project-grid';
@@ -25,6 +28,17 @@ export class HomePage {
       path: '',
       title: t('meta.homeTitle'),
       description: t('meta.homeDescription'),
+      // Tells search engines who the site is about, and links the profiles to the same person.
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        url: `${SITE_URL}/`,
+        jobTitle: t(jobs[0].title),
+        worksFor: { '@type': 'Organization', name: jobs[0].company },
+        knowsAbout: skillTiers.flatMap((tier) => tier.skills),
+        sameAs: socials.map((social) => social.url),
+      },
     }));
   }
 }

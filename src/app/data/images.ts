@@ -7,6 +7,8 @@ export interface RasterImage {
   height: number;
   widths: number[];
   full: string;
+  /** JPEG for social previews (og:image). */
+  share: string;
 }
 
 export interface SvgImage {

@@ -128,6 +128,7 @@
     },
     "gallery": "Screenshots",
     "imageAlt": "{{title}}, screenshot {{n}}",
+    "integrations": "Connected to",
     "next": "Next image",
     "noLink": "No public link yet. This treasure is still buried.",
     "openFull": "Open image {{n}} at full size",
@@ -135,7 +136,8 @@
     "stack": "Built with",
     "viewApp": "View on Google Play",
     "viewPackage": "View on npm",
-    "viewSite": "View site"
+    "viewSite": "View site",
+    "viewSource": "View the source code"
   },
   "role": {
     "fullStack": "Full-Stack Developer"

@@ -11,10 +11,14 @@ export interface PageMeta {
   path: string;
   /** False for pages that exist in one version only (404): no canonical, no hreflang, no language switch. */
   alternates?: boolean;
+  /** Share image (og:image): a JPEG or PNG path relative to the site root. Default: the site banner. */
+  image?: string;
+  /** Structured data (schema.org), written as a JSON-LD script in <head>. */
+  jsonLd?: Record<string, unknown>;
 }
 
 /**
- * Sets the title, description, canonical, hreflang and Open Graph tags of the current page.
+ * Sets the title, description, canonical, hreflang, Open Graph tags and JSON-LD of the current page.
  * Pages call `update(() => ({ … }))` in their constructor. The function runs again when the language
  * changes (pages are reused across languages) or when a signal it reads changes.
  * Pre-rendering writes the tags into the static HTML.
@@ -56,17 +60,25 @@ export class Seo {
     this.meta.updateTag({ property: 'og:title', content: page.title });
     this.meta.updateTag({ property: 'og:description', content: page.description });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:image', content: `${SITE_URL}/img/banner.png` });
+    this.meta.updateTag({ property: 'og:image', content: `${SITE_URL}/${page.image ?? 'img/banner.png'}` });
     this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[lang] });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
-    this.document.head.querySelectorAll('link[data-seo]').forEach((link) => link.remove());
+    this.document.head.querySelectorAll('[data-seo]').forEach((element) => element.remove());
     if (alternates) {
       this.addLink('canonical', url);
       for (const alternate of LANGS) {
         this.addLink('alternate', pageUrl(alternate, page.path), alternate);
       }
       this.addLink('alternate', pageUrl('en', page.path), 'x-default');
+    }
+    if (page.jsonLd) {
+      const script = this.document.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('data-seo', '');
+      // Escape "<" so a text value can never close the script element.
+      script.textContent = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c');
+      this.document.head.appendChild(script);
     }
   }
 

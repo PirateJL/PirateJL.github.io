@@ -40,8 +40,17 @@ export const technologies = {
   Docker: 'https://www.docker.com',
   Git: 'https://git-scm.com',
   Ionic: 'https://ionicframework.com/',
+} as const satisfies Record<string, string>;
+
+export type Technology = keyof typeof technologies;
+
+/**
+ * Third-party services a project connects to, with their official page.
+ * They are vendors, not technologies: project pages list them, but the tag sphere does not.
+ */
+export const services = {
   Docaposte: 'https://www.docaposte.com/',
   Yousign: 'https://yousign.com/',
 } as const satisfies Record<string, string>;
 
-export type Technology = keyof typeof technologies;
+export type Service = keyof typeof services;
