@@ -22,11 +22,11 @@ import { Icon } from '../shared/icon';
       </h1>
       <p class="hero-specialty">{{ 'hero.specialty' | translate }}</p>
       <div class="btn-row">
-        <a class="btn" [routerLink]="'contact/' | langPath">
-          <app-icon name="bottle" />
+        <a class="btn" [routerLink]="'portfolio/' | langPath">{{ 'hero.ctaWork' | translate }}</a>
+        <a class="btn btn-ghost" [routerLink]="'contact/' | langPath">
+          <app-icon name="compass" />
           <span>{{ 'hero.ctaContact' | translate }}</span>
         </a>
-        <a class="btn btn-ghost" [routerLink]="'portfolio/' | langPath">{{ 'hero.ctaWork' | translate }}</a>
       </div>
     </div>
     <app-ship class="hero-ship" />

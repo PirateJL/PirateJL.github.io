@@ -14,6 +14,8 @@ export type IconName =
   | 'xMark'
   | 'menu'
   | 'compass'
+  | 'plus'
+  | 'minus'
   | 'bottle';
 
 /** Small 24×24 stroke icons. Decorative by default; pass `label` to expose one to assistive technology. */
@@ -74,6 +76,12 @@ export type IconName =
         }
         @case ('menu') {
           <path d="M4 7h16M4 12h16M4 17h16" />
+        }
+        @case ('plus') {
+          <path d="M12 5v14M5 12h14" stroke-width="2.5" />
+        }
+        @case ('minus') {
+          <path d="M5 12h14" stroke-width="2.5" />
         }
         @case ('compass') {
           <circle cx="12" cy="12" r="9" />

@@ -12,10 +12,37 @@
     "title": "Ce que j'aime"
   },
   "contact": {
+    "channels": {
+      "codepen": "Expériences front-end.",
+      "email": "Pour un message plus long.",
+      "github": "Code et projets open source.",
+      "instagram": "La vie loin du clavier.",
+      "linkedin": "Parcours et expérience."
+    },
+    "chart": {
+      "close": "Fermer la fiche du port",
+      "hint": "Faites glisser pour explorer. Pincez, Ctrl + molette, double-clic ou les boutons pour zoomer. Choisissez une île pour visiter son port.",
+      "island": "{{island}}, port de {{port}}",
+      "islands": {
+        "codepen": "Atoll de l'Encrier",
+        "email": "Baie des Bouteilles",
+        "github": "Repaire du Kraken",
+        "instagram": "Île de la Longue-Vue",
+        "linkedin": "Îlot des Chaînes"
+      },
+      "keys": "Carte : flèches pour se déplacer, + et − pour zoomer, 0 pour tout voir",
+      "krakens": "Ici vivent des krakens",
+      "label": "Carte marine des ports où me trouver",
+      "reset": "Voir toute la carte",
+      "sail": "Mettre les voiles",
+      "title": "L'archipel de PirateJL",
+      "youAreHere": "Vous êtes ici",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer"
+    },
     "email": "E-mail",
-    "eyebrow": "Bouteille à la mer",
-    "findMe": "Retrouvez-moi sur",
-    "inParis": "Paris, France",
+    "eyebrow": "Escales",
+    "lead": "Je ne prends pas de missions freelance pour le moment. Pour parler code, open source ou de l'un de mes projets, vous pouvez me trouver dans ces ports.",
     "letter": {
       "discuss": "et j'aimerais discuter de",
       "hello": "Bonjour",
@@ -25,18 +52,14 @@
       "yourEmail": "votre e-mail",
       "yourName": "votre nom"
     },
-    "location": "Emplacement",
-    "mapLink": "Ouvrir la carte",
     "message": "Votre message",
     "messagePlaceholder": "Parlez-moi de votre projet…",
     "note": "L'envoi ouvre votre messagerie avec le message prêt à partir.",
-    "phone": "Téléphone",
     "pitch": "Présentez-moi",
     "send": "Envoyer la bouteille",
     "subject": "Portfolio : {{project}}",
-    "teaser": "Un projet à l'horizon ? Envoyez-moi un message et levons l'ancre ensemble.",
-    "title": "Contactez-moi",
-    "xMarks": "Le trésor est ici"
+    "teaser": "Pas de missions freelance pour le moment, mais toujours partant pour parler code.",
+    "title": "Où me trouver"
   },
   "footer": {
     "builtWith": "Construit avec Angular.",
@@ -44,7 +67,7 @@
   },
   "hero": {
     "ahoy": "Ohé !",
-    "ctaContact": "Envoyer une bouteille à la mer",
+    "ctaContact": "Où me trouver",
     "ctaWork": "Ouvrir le coffre au trésor",
     "iam": "Je suis Jean-Laurent,",
     "scroll": "Faites défiler",
@@ -53,8 +76,8 @@
   "meta": {
     "aboutDescription": "Qui est Jean-Laurent Duzant ? Un développeur full-stack à Paris, passionné par les applications desktop, mobiles et web.",
     "aboutTitle": "À propos · Jean-Laurent Duzant",
-    "contactDescription": "Contactez Jean-Laurent Duzant, développeur full-stack à Paris.",
-    "contactTitle": "Contact · Jean-Laurent Duzant",
+    "contactDescription": "Retrouvez Jean-Laurent Duzant, développeur full-stack à Paris, sur LinkedIn, GitHub, CodePen et Instagram.",
+    "contactTitle": "Me trouver · Jean-Laurent Duzant",
     "homeDescription": "Portfolio de Jean-Laurent Duzant, développeur full-stack à Paris : applications mobiles et web, produits open source et projets personnels.",
     "homeTitle": "Jean-Laurent Duzant · Développeur Full-Stack",
     "portfolioDescription": "Projets de Jean-Laurent Duzant : Maarch Courrier, Maarch Parapheur, applications mobiles, jeux et paquets npm.",
@@ -68,7 +91,7 @@
   },
   "nav": {
     "about": "À propos",
-    "contact": "Contact",
+    "contact": "Me trouver",
     "home": "Accueil",
     "label": "Navigation principale",
     "menu": "Menu",

@@ -1,0 +1,203 @@
+<div class="chart-frame parchment">
+  <div class="chart-window">
+    <svg
+      #chart
+      class="chart"
+      [attr.viewBox]="viewBox()"
+      preserveAspectRatio="xMidYMid slice"
+      tabindex="0"
+      role="group"
+      [attr.aria-label]="'contact.chart.keys' | translate"
+      [class.dragging]="dragging()"
+      [style.touch-action]="zoom() > 1 ? 'none' : 'pan-y'"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+      (wheel)="onWheel($event)"
+      (dblclick)="onDoubleClick($event)"
+      (keydown)="onKey($event)"
+    >
+      <defs>
+        <symbol id="chart-palm" overflow="visible">
+          <path class="chart-trunk" d="M0 0 q2 -9 -1 -18" />
+          <path
+            class="chart-fronds"
+            d="M-1 -18 q-9 -4 -14 3 M-1 -18 q8 -6 14 1 M-1 -18 q-4 -8 -11 -9 M-1 -18 q5 -9 11 -8"
+          />
+        </symbol>
+        <symbol id="chart-bottle" overflow="visible">
+          <rect class="chart-glass" x="-5" y="-6" width="10" height="16" rx="4" />
+          <rect class="chart-glass" x="-2.5" y="-12" width="5" height="7" rx="1" />
+          <rect class="chart-cork" x="-2" y="-15" width="4" height="4" rx="1" />
+          <path class="chart-scroll" d="M-2 -1 h4 v7 h-4z" />
+        </symbol>
+      </defs>
+
+      <g class="chart-rhumbs" aria-hidden="true">
+        @for (end of rhumbs; track $index) {
+          <line [attr.x1]="W / 2" [attr.y1]="H / 2" [attr.x2]="end[0]" [attr.y2]="end[1]" />
+        }
+      </g>
+
+      <g class="chart-waves" aria-hidden="true">
+        @for (wave of waves; track $index) {
+          <path [attr.d]="'M' + wave[0] + ' ' + wave[1] + ' q6 -6 12 0 t12 0'" />
+        }
+      </g>
+
+      <path class="chart-route" [attr.d]="route" aria-hidden="true" />
+
+      <g class="chart-kraken" transform="translate(470 305)" aria-hidden="true">
+        <g class="chart-sway">
+          <path d="M-40 18 C-46 -6 -70 -10 -66 -30 C-63 -42 -50 -40 -52 -30" />
+          <path d="M-12 18 C-14 -14 -30 -34 -14 -46 C-4 -52 4 -40 -6 -36" />
+          <path d="M18 18 C22 -8 42 -20 34 -38 C28 -48 16 -42 22 -34" />
+          <path d="M44 18 C50 4 72 2 70 -16 C68 -26 58 -24 60 -16" />
+        </g>
+        <path class="chart-water" d="M-80 20 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" />
+        <text class="chart-note" y="58">{{ 'contact.chart.krakens' | translate }}</text>
+      </g>
+
+      <g class="chart-bottles" aria-hidden="true">
+        <use href="#chart-bottle" transform="translate(430 505) rotate(24)" />
+        <use href="#chart-bottle" transform="translate(128 455) rotate(-32)" />
+        <use href="#chart-bottle" transform="translate(205 520) rotate(70)" />
+      </g>
+
+      <g
+        class="chart-ship"
+        [attr.transform]="'translate(' + ship[0] + ' ' + ship[1] + ')'"
+        aria-hidden="true"
+      >
+        <g class="chart-bob">
+          <path class="chart-hull" d="M-30 0 L30 0 L22 12 L-24 12 Z" />
+          <path class="chart-mast" d="M-2 0 V-44 M14 0 V-32" />
+          <path class="chart-sail" d="M-18 -38 Q-2 -34 12 -38 L10 -10 Q-2 -6 -16 -10 Z" />
+          <path class="chart-sail" d="M16 -28 Q24 -26 30 -28 L28 -8 Q22 -6 16 -8 Z" />
+          <path class="chart-pennant" d="M-2 -44 l14 4 -14 4 z" />
+        </g>
+        <text class="chart-note" y="40">{{ 'contact.chart.youAreHere' | translate }}</text>
+      </g>
+
+      @for (port of ports(); track port.isle.id) {
+        <g
+          class="chart-isle"
+          role="button"
+          tabindex="0"
+          [attr.transform]="'translate(' + port.isle.x + ' ' + port.isle.y + ')'"
+          [attr.aria-label]="'contact.chart.island' | translate: { island: port.island, port: port.name }"
+          [attr.aria-expanded]="selectedId() === port.isle.id"
+          aria-controls="chart-panel"
+          (click)="pick(port, $event)"
+          (keydown.enter)="pick(port, $event)"
+          (keydown.space)="pick(port, $event)"
+        >
+          <path class="chart-shoal" [attr.d]="port.art.shoal" />
+          <path class="chart-land" fill-rule="evenodd" [attr.d]="port.art.land" />
+          @if (port.isle.atoll) {
+            <path class="chart-lagoon" [attr.d]="port.art.lagoon" />
+          } @else {
+            <path class="chart-hills" [attr.d]="port.art.hills" />
+          }
+          @for (palm of port.isle.palms; track $index) {
+            <use href="#chart-palm" [attr.x]="palm[0]" [attr.y]="palm[1]" />
+          }
+          <line
+            class="chart-pier"
+            [attr.x1]="port.art.pier[0][0]"
+            [attr.y1]="port.art.pier[0][1]"
+            [attr.x2]="port.art.pier[1][0]"
+            [attr.y2]="port.art.pier[1][1]"
+          />
+          <line
+            class="chart-planks"
+            [attr.x1]="port.art.pier[0][0]"
+            [attr.y1]="port.art.pier[0][1]"
+            [attr.x2]="port.art.pier[1][0]"
+            [attr.y2]="port.art.pier[1][1]"
+          />
+          <g [attr.transform]="'translate(' + port.art.flag[0] + ' ' + port.art.flag[1] + ')'">
+            <path class="chart-mast" d="M0 0 V-30" />
+            <path class="chart-pennant chart-flutter" d="M0 -30 l18 5 -18 5 z" />
+          </g>
+          <g
+            class="chart-seal"
+            [attr.transform]="'translate(' + port.art.seal[0] + ' ' + port.art.seal[1] + ')'"
+          >
+            <g class="chart-seal-face">
+              <circle class="chart-wax" r="24" />
+              <circle class="chart-wax-ring" r="19" />
+              <svg x="-13" y="-13" width="26" height="26" viewBox="0 0 16 16">
+                <path [class.stroked]="port.stroked" [attr.d]="port.icon" />
+              </svg>
+            </g>
+          </g>
+          <text class="chart-name" [attr.y]="port.art.labelY">{{ port.island }}</text>
+          <text class="chart-port" [attr.y]="port.art.labelY + 22">{{ port.name }}</text>
+        </g>
+      }
+    </svg>
+
+    <p class="chart-cartouche">{{ 'contact.chart.title' | translate }}</p>
+
+    <div class="chart-tools">
+      <button
+        type="button"
+        class="chart-tool"
+        [disabled]="zoom() >= 3.99"
+        [attr.aria-label]="'contact.chart.zoomIn' | translate"
+        [title]="'contact.chart.zoomIn' | translate"
+        (click)="zoomBy(1.5)"
+      >
+        <app-icon name="plus" />
+      </button>
+      <button
+        type="button"
+        class="chart-tool"
+        [disabled]="zoom() <= 1.01"
+        [attr.aria-label]="'contact.chart.zoomOut' | translate"
+        [title]="'contact.chart.zoomOut' | translate"
+        (click)="zoomBy(1 / 1.5)"
+      >
+        <app-icon name="minus" />
+      </button>
+      <button
+        type="button"
+        class="chart-tool"
+        [attr.aria-label]="'contact.chart.reset' | translate"
+        [title]="'contact.chart.reset' | translate"
+        (click)="reset()"
+      >
+        <app-icon name="compass" />
+      </button>
+    </div>
+
+    <app-compass-rose class="chart-compass" />
+  </div>
+
+  <div id="chart-panel" class="chart-panel-slot" aria-live="polite">
+    @if (selected(); as port) {
+      <div class="chart-panel parchment">
+        <button
+          type="button"
+          class="chart-tool chart-close"
+          [attr.aria-label]="'contact.chart.close' | translate"
+          [title]="'contact.chart.close' | translate"
+          (click)="close()"
+        >
+          <app-icon name="xMark" />
+        </button>
+        <p class="chart-panel-port">{{ port.name }}</p>
+        <h2>{{ port.island }}</h2>
+        <p class="chart-panel-handle">{{ port.handle }}</p>
+        <p>{{ port.description }}</p>
+        <a class="btn" [href]="port.url" [attr.target]="port.external ? '_blank' : null" rel="noopener me">
+          <span>{{ 'contact.chart.sail' | translate }}</span>
+          <app-icon name="external" />
+        </a>
+      </div>
+    }
+  </div>
+</div>
+<p class="chart-hint">{{ 'contact.chart.hint' | translate }}</p>

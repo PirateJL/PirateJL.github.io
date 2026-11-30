@@ -229,22 +229,40 @@ test('tag sphere starts', async ({ page }) => {
   await expect(page.locator('[data-tag-sphere]')).toHaveAttribute('data-ready', 'true');
 });
 
-test('contact form builds a mailto link with the letter', async ({ page }) => {
+test('the Find me page lists the profiles and the email, without a phone number', async ({ page }) => {
   await page.goto('/en/contact/');
-  await page.getByLabel('your name').fill('Anne Bonny');
-  await page.getByLabel('your email').fill('anne@example.com');
-  await page.getByLabel('this project').fill('a new ship');
-  await page.getByLabel('Your message').fill('Ahoy!');
-  await page.getByRole('button', { name: 'Send the bottle' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Where to find me' })).toBeVisible();
+  const main = page.getByRole('main');
+  for (const name of ['LinkedIn', 'GitHub', 'CodePen', 'Instagram']) {
+    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', /^https:\/\//);
+  }
+  await expect(main.getByRole('link', { name: 'Email', exact: true })).toHaveAttribute('href', /^mailto:/);
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 
-  const mailto = await page.locator('[data-contact-form]').getAttribute('data-mailto');
-  expect(mailto).toMatch(/^mailto:[^?]+@outlook\.com\?subject=/);
-  const url = new URL(mailto!);
-  expect(url.searchParams.get('subject')).toBe('Portfolio: a new ship');
-  const body = url.searchParams.get('body') ?? '';
-  expect(body).toContain('My name is Anne Bonny, my e-mail address is anne@example.com');
-  expect(body).toContain('a new ship.');
-  expect(body).toContain('Ahoy!');
+  await page.getByRole('link', { name: 'Lire en français' }).click();
+  await expect(page).toHaveURL(/\/fr\/contact\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Où me trouver' })).toBeVisible();
+  await expect(page).toHaveTitle('Me trouver · Jean-Laurent Duzant');
+});
+
+test('the sea chart zooms and opens a port card', async ({ page }) => {
+  await page.goto('/en/contact/');
+  const chart = page.locator('svg.chart');
+  await expect(chart).toHaveAttribute('viewBox', '0 0 1000 600');
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(chart).not.toHaveAttribute('viewBox', '0 0 1000 600');
+  await page.getByRole('button', { name: 'Show the whole chart' }).click();
+  await expect(chart).toHaveAttribute('viewBox', '0 0 1000 600');
+
+  await page.getByRole('button', { name: "Kraken's Hub, port of GitHub" }).click();
+  const card = page.locator('.chart-panel');
+  await expect(card.getByRole('heading', { name: "Kraken's Hub" })).toBeVisible();
+  await expect(card.getByRole('link', { name: 'Set sail' })).toHaveAttribute(
+    'href',
+    'https://github.com/PirateJL',
+  );
+  await page.keyboard.press('Escape');
+  await expect(card).toHaveCount(0);
 });
 
 test('menu links navigate inside the app without a full reload', async ({ page }) => {
@@ -260,14 +278,36 @@ test('menu links navigate inside the app without a full reload', async ({ page }
   await expect(page).toHaveTitle('Skills · Jean-Laurent Duzant');
 });
 
-test('switching language keeps the page: typed text stays, texts change', async ({ page }) => {
-  await page.goto('/en/contact/');
-  await page.getByLabel('your name').fill('Anne Bonny');
-  await page.getByRole('link', { name: 'Lire en français' }).click();
-  await expect(page).toHaveURL(/\/fr\/contact\/$/);
-  await expect(page.getByLabel('votre nom')).toHaveValue('Anne Bonny');
-  await expect(page.getByLabel('votre e-mail')).toHaveAttribute('placeholder', 'votre e-mail');
-  await expect(page.getByRole('button', { name: 'Envoyer la bouteille' })).toBeVisible();
+// The contact form is parked while I am not taking freelance work (see pages/contact/contact.ts).
+// Re-enable these tests when `<app-contact-letter />` is back on the page.
+test.describe.skip('contact form', () => {
+  test('contact form builds a mailto link with the letter', async ({ page }) => {
+    await page.goto('/en/contact/');
+    await page.getByLabel('your name').fill('Anne Bonny');
+    await page.getByLabel('your email').fill('anne@example.com');
+    await page.getByLabel('this project').fill('a new ship');
+    await page.getByLabel('Your message').fill('Ahoy!');
+    await page.getByRole('button', { name: 'Send the bottle' }).click();
+
+    const mailto = await page.locator('[data-contact-form]').getAttribute('data-mailto');
+    expect(mailto).toMatch(/^mailto:[^?]+@outlook\.com\?subject=/);
+    const url = new URL(mailto!);
+    expect(url.searchParams.get('subject')).toBe('Portfolio: a new ship');
+    const body = url.searchParams.get('body') ?? '';
+    expect(body).toContain('My name is Anne Bonny, my e-mail address is anne@example.com');
+    expect(body).toContain('a new ship.');
+    expect(body).toContain('Ahoy!');
+  });
+
+  test('switching language keeps the page: typed text stays, texts change', async ({ page }) => {
+    await page.goto('/en/contact/');
+    await page.getByLabel('your name').fill('Anne Bonny');
+    await page.getByRole('link', { name: 'Lire en français' }).click();
+    await expect(page).toHaveURL(/\/fr\/contact\/$/);
+    await expect(page.getByLabel('votre nom')).toHaveValue('Anne Bonny');
+    await expect(page.getByLabel('votre e-mail')).toHaveAttribute('placeholder', 'votre e-mail');
+    await expect(page.getByRole('button', { name: 'Envoyer la bouteille' })).toBeVisible();
+  });
 });
 
 test('on a project page, the title and gallery label follow the language', async ({ page }) => {

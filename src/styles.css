@@ -1121,20 +1121,510 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   white-space: pre-line;
 }
 
-/* ---------- Contact ---------- */
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
+/* ---------- Find me: sea chart ---------- */
+.sea-chart {
+  margin-bottom: 2.5rem;
 }
 
-@media (min-width: 960px) {
-  .contact-grid {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+.chart-frame {
+  position: relative;
+  border: 3px double var(--ink-soft);
+}
+
+.chart-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chart.dragging {
+  cursor: grabbing;
+}
+
+.chart:focus-visible {
+  outline-offset: -6px;
+}
+
+.chart-rhumbs line {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+  opacity: 0.14;
+}
+
+.chart-waves path,
+.chart-water {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.chart-route {
+  fill: none;
+  stroke: var(--rum);
+  stroke-width: 3;
+  stroke-dasharray: 10 9;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.chart-isle {
+  cursor: pointer;
+}
+
+.chart-isle:focus {
+  outline: none;
+}
+
+.chart-shoal {
+  fill: rgb(31 165 154 / 0.16);
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+}
+
+.chart-land {
+  fill: #d8bd84;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+
+.chart-isle:hover .chart-land,
+.chart-isle:focus-visible .chart-land,
+.chart-isle[aria-expanded='true'] .chart-land {
+  stroke: var(--rum);
+  stroke-width: 4;
+}
+
+.chart-isle:focus-visible .chart-shoal {
+  stroke: var(--rum);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.chart-lagoon {
+  fill: rgb(31 165 154 / 0.28);
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.chart-hills {
+  fill: #8f9a57;
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+  opacity: 0.85;
+}
+
+.chart-trunk,
+.chart-fronds {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.chart-trunk {
+  stroke: #6b4423;
+  stroke-width: 2.5;
+}
+
+.chart-fronds {
+  stroke: #3f6b3a;
+  stroke-width: 2.5;
+}
+
+.chart-pier {
+  stroke: #7a5230;
+  stroke-width: 9;
+}
+
+.chart-planks {
+  stroke: var(--ink);
+  stroke-width: 9;
+  stroke-dasharray: 1.5 4;
+  opacity: 0.6;
+}
+
+.chart-mast {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.chart-pennant {
+  fill: var(--rum);
+}
+
+.chart-seal-face {
+  transition: transform 0.2s;
+}
+
+.chart-isle:hover .chart-seal-face,
+.chart-isle:focus-visible .chart-seal-face,
+.chart-isle[aria-expanded='true'] .chart-seal-face {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.chart-wax {
+  fill: var(--rum);
+  stroke: #5e1714;
+  stroke-width: 3;
+}
+
+.chart-wax-ring {
+  fill: none;
+  stroke: var(--parchment);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.7;
+}
+
+.chart-seal path {
+  fill: var(--parchment);
+}
+
+.chart-seal path.stroked {
+  fill: none;
+  stroke: var(--parchment);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.chart-name,
+.chart-port,
+.chart-note {
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--parchment);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.chart-name {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+}
+
+.chart-port {
+  fill: var(--rum);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.chart-note {
+  fill: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+}
+
+.chart-kraken .chart-sway path {
+  fill: none;
+  stroke: #4f6b5e;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.chart-glass {
+  fill: rgb(31 165 154 / 0.35);
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+}
+
+.chart-cork {
+  fill: #a0703a;
+}
+
+.chart-scroll {
+  fill: var(--parchment);
+}
+
+.chart-hull {
+  fill: #6b4423;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.chart-sail {
+  fill: #f8edd2;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* Gentle life on the chart; paused with the other animations. */
+.chart-bob,
+.chart-sway,
+.chart-flutter {
+  transform-box: fill-box;
+}
+
+.chart-bob {
+  transform-origin: center bottom;
+  animation: chart-bob 3.2s ease-in-out infinite;
+}
+
+.chart-sway {
+  transform-origin: center bottom;
+  animation: chart-sway 5s ease-in-out infinite;
+}
+
+.chart-flutter {
+  transform-origin: left center;
+  animation: chart-flutter 1.6s ease-in-out infinite;
+}
+
+@keyframes chart-bob {
+  50% {
+    transform: translateY(3px) rotate(2deg);
   }
 }
 
+@keyframes chart-sway {
+  50% {
+    transform: skewX(4deg) scaleY(0.96);
+  }
+}
+
+@keyframes chart-flutter {
+  50% {
+    transform: scaleX(0.8) skewY(6deg);
+  }
+}
+
+.chart-cartouche {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: 4px;
+  background: rgb(241 224 187 / 0.85);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  pointer-events: none;
+}
+
+.chart-tools {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.chart-tool {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--parchment-dark);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.chart-tool:hover:not(:disabled) {
+  background: var(--gold-light);
+  transform: scale(1.06);
+}
+
+.chart-tool:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.chart-tool .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.chart-compass {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: clamp(3.5rem, 9vw, 6rem);
+  color: var(--ink-soft);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.chart-panel {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  width: min(21rem, calc(100% - 1.5rem));
+  padding: 1.25rem 1.25rem 1.4rem;
+  border: 2px solid var(--ink-soft);
+  animation: chart-panel-in 0.3s ease-out;
+}
+
+.chart-panel h2 {
+  margin: 0 2.5rem 0.25rem 0;
+  font-size: 1.9rem;
+}
+
+.chart-panel p {
+  margin: 0 0 0.5rem;
+}
+
+.chart-panel-port {
+  color: var(--rum);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chart-panel-handle {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.chart-panel .btn {
+  margin-top: 0.5rem;
+}
+
+.chart-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.chart-close .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+@keyframes chart-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Small screens: the port card goes under the chart instead of covering it. */
+@media (max-width: 720px) {
+  .chart {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* The page title already names the chart; the compass would hide too much of it. */
+  .chart-cartouche,
+  .chart-compass {
+    display: none;
+  }
+
+  .chart-tools {
+    top: 0.5rem;
+    right: 0.5rem;
+    gap: 0.3rem;
+  }
+
+  .chart-tool {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .chart-panel {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin-top: 0.75rem;
+  }
+}
+
+.chart-hint {
+  margin: 0.6rem 0 0;
+  color: var(--foam-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Find me: list ---------- */
+.ports {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.port {
+  position: relative;
+  padding: 1.5rem;
+  border: 2px solid rgb(232 184 74 / 0.35);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--sea), var(--sea-deep));
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.port:hover,
+.port:focus-within {
+  transform: translateY(-4px) rotate(-0.6deg);
+  border-color: var(--gold);
+}
+
+.port-icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--gold);
+}
+
+.port h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.port h2 a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* Whole card is clickable; the link text stays the title. */
+.port h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.port p {
+  margin: 0.25rem 0 0;
+}
+
+.port .port-handle {
+  color: var(--foam-muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Contact form (parked: features/contact-letter.ts) ---------- */
 .letter {
   padding: clamp(1.5rem, 4vw, 3rem);
   font-size: 1.2rem;
@@ -1202,68 +1692,6 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.5;
-}
-
-.logbook {
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: 2px solid rgb(232 184 74 / 0.35);
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--sea), var(--sea-deep));
-}
-
-.logbook h2 {
-  color: var(--gold);
-  font-size: 2rem;
-}
-
-.contact-list {
-  display: grid;
-  gap: 1rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-list li {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-}
-
-.contact-list .icon {
-  flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: 0.2rem;
-  color: var(--gold);
-}
-
-.contact-list small {
-  display: block;
-  color: var(--foam-muted);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.treasure-map {
-  display: block;
-  margin-bottom: 1.5rem;
-  padding: 0.75rem;
-  text-decoration: none;
-}
-
-.treasure-map .art {
-  width: 100%;
-  height: auto;
-}
-
-.treasure-map > span {
-  display: block;
-  margin-top: 0.25rem;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  text-align: center;
 }
 
 /* ---------- Socials ---------- */

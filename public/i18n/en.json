@@ -12,10 +12,37 @@
     "title": "What I'm into"
   },
   "contact": {
+    "channels": {
+      "codepen": "Front-end experiments.",
+      "email": "For a longer message.",
+      "github": "Code and open source projects.",
+      "instagram": "Life away from the keyboard.",
+      "linkedin": "Career and experience."
+    },
+    "chart": {
+      "close": "Close the port card",
+      "hint": "Drag to explore. Pinch, Ctrl + scroll, double-click or the buttons to zoom. Pick an island to visit its port.",
+      "island": "{{island}}, port of {{port}}",
+      "islands": {
+        "codepen": "Inkpen Atoll",
+        "email": "Bottle Bay",
+        "github": "Kraken's Hub",
+        "instagram": "Spyglass Isle",
+        "linkedin": "Chain-Link Key"
+      },
+      "keys": "Chart: arrow keys to move, + and − to zoom, 0 to see it all",
+      "krakens": "Here be krakens",
+      "label": "Sea chart of the ports where you can find me",
+      "reset": "Show the whole chart",
+      "sail": "Set sail",
+      "title": "The PirateJL Archipelago",
+      "youAreHere": "You are here",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
     "email": "Email",
-    "eyebrow": "Message in a bottle",
-    "findMe": "Find me on",
-    "inParis": "Paris, France",
+    "eyebrow": "Ports of call",
+    "lead": "I'm not taking freelance work at the moment. To talk about code, open source or one of my projects, you can find me in these ports.",
     "letter": {
       "discuss": "and I would like to discuss about",
       "hello": "Hello",
@@ -25,18 +52,14 @@
       "yourEmail": "your email",
       "yourName": "your name"
     },
-    "location": "Location",
-    "mapLink": "Open the map",
     "message": "Your message",
     "messagePlaceholder": "Tell me about your project…",
     "note": "Sending opens your email app with the message ready to go.",
-    "phone": "Phone",
     "pitch": "Pitch Me",
     "send": "Send the bottle",
     "subject": "Portfolio: {{project}}",
-    "teaser": "Got a project on the horizon? Send me a message and let's set sail together.",
-    "title": "Contact Me",
-    "xMarks": "X marks the spot"
+    "teaser": "Not taking freelance work for now, but always happy to talk about code.",
+    "title": "Where to find me"
   },
   "footer": {
     "builtWith": "Built with Angular.",
@@ -44,7 +67,7 @@
   },
   "hero": {
     "ahoy": "Ahoy!",
-    "ctaContact": "Send a message in a bottle",
+    "ctaContact": "Where to find me",
     "ctaWork": "Open the treasure chest",
     "iam": "I'm Jean-Laurent,",
     "scroll": "Scroll down",
@@ -53,8 +76,8 @@
   "meta": {
     "aboutDescription": "Who is Jean-Laurent Duzant? A full-stack developer in Paris, passionate about desktop, mobile and web apps.",
     "aboutTitle": "About · Jean-Laurent Duzant",
-    "contactDescription": "Contact Jean-Laurent Duzant, full-stack developer in Paris.",
-    "contactTitle": "Contact · Jean-Laurent Duzant",
+    "contactDescription": "Find Jean-Laurent Duzant, full-stack developer in Paris, on LinkedIn, GitHub, CodePen and Instagram.",
+    "contactTitle": "Find me · Jean-Laurent Duzant",
     "homeDescription": "Portfolio of Jean-Laurent Duzant, full-stack developer in Paris: mobile and web apps, open-source products and personal projects.",
     "homeTitle": "Jean-Laurent Duzant · Full-Stack Developer",
     "portfolioDescription": "Projects by Jean-Laurent Duzant: Maarch Courrier, Maarch Parapheur, mobile apps, games and npm packages.",
@@ -68,7 +91,7 @@
   },
   "nav": {
     "about": "About",
-    "contact": "Contact",
+    "contact": "Find me",
     "home": "Home",
     "label": "Main navigation",
     "menu": "Menu",
