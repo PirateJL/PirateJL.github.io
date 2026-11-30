@@ -171,9 +171,13 @@
       "missions": "- Creating websites and applications (Android) based on client needs.\n- Maintain and update existing solutions.\n- Participate in the implementation of EDI solutions.",
       "title": "Web & Mobile developer - Internship"
     },
-    "maarch": {
+    "maarch2022": {
       "missions": "- Analyse/Produce new features.\n- Keep existing applications up to date.\n- Help keep the documentation up to date.\n- Provide automatic/unit tests.",
       "title": "Full stack Angular PHP developer"
+    },
+    "maarch2024": {
+      "missions": "- Analyse/Produce new features and keep existing applications up to date.\n- Move the codebase to a hexagonal architecture (also known as ports and adapters).\n- Write the code test-first, with Test-Driven Development (TDD).",
+      "title": "Back-end developer"
     },
     "today": "today"
   }

@@ -51,11 +51,17 @@ export interface Job {
 /** Most recent first. */
 export const jobs: Job[] = [
   {
-    title: 'work.maarch.title',
+    title: 'work.maarch2024.title',
     company: 'Maarch',
-    period: '2022',
+    period: '2024',
     current: true,
-    missions: 'work.maarch.missions',
+    missions: 'work.maarch2024.missions',
+  },
+  {
+    title: 'work.maarch2022.title',
+    company: 'Maarch',
+    period: '2022–2024',
+    missions: 'work.maarch2022.missions',
   },
   { title: 'work.atos.title', company: 'Atos', period: '2020–2021', missions: 'work.atos.missions' },
   {

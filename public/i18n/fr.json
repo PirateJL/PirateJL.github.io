@@ -171,9 +171,13 @@
       "missions": "- Création de sites Web et d'applications (Android) en fonction des besoins des clients.\n- Maintenance et mise à jour des solutions existantes.\n- Participation à la mise en place de solutions EDI.",
       "title": "Développeur Web & Mobile - Stage"
     },
-    "maarch": {
+    "maarch2022": {
       "missions": "- Analyser/produire de nouvelles fonctionnalités.\n- Maintenir à jour les applications existantes.\n- Participer à la mise à jour de la documentation.\n- Fournir des tests automatiques/unitaires.",
       "title": "Développeur Angular PHP full-stack"
+    },
+    "maarch2024": {
+      "missions": "- Analyser/produire de nouvelles fonctionnalités et maintenir à jour les applications existantes.\n- Faire évoluer le code vers une architecture hexagonale (également appelée « ports et adaptateurs »).\n- Écrire le code en commençant par les tests, avec le développement piloté par les tests (TDD).",
+      "title": "Développeur back-end"
     },
     "today": "aujourd'hui"
   }
