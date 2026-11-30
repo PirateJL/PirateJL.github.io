@@ -43,28 +43,6 @@ export const linkLabel: Record<ProjectKind, string> = {
   package: 'project.viewPackage',
 };
 
-/** Maarch Courrier and Maarch Parapheur share their stack. */
-const maarchStack: Technology[] = [
-  'PHP',
-  'Angular',
-  'TypeScript',
-  'PostgreSQL',
-  'Angular Material',
-  'Bootstrap',
-  'Font Awesome',
-  'jQuery',
-  'jQuery Typeahead',
-  'TinyMCE',
-  'FPDF',
-  'FPDI',
-  'PDFB',
-  'pdftotext',
-  'TinyButStrong',
-  'Monolog',
-  'Typesense',
-  'Zend Search Lucene',
-];
-
 const images = (slug: string, files: string[]) => files.map((file) => `${slug}/${file}`);
 const numbered = (prefix: string, count: number, ext: string) =>
   Array.from({ length: count }, (_, i) => `${i + 1}-${prefix}.${ext}`);
@@ -147,6 +125,7 @@ export const projects: Project[] = [
       'Bootstrap',
       'Font Awesome',
       'jQuery',
+      'jQuery Typeahead',
       'TinyMCE',
       'FPDF',
       'FPDI',
@@ -155,7 +134,7 @@ export const projects: Project[] = [
       'TinyButStrong',
       'Monolog',
       'Typesense',
-      'Zend Search Lucene'
+      'Zend Search Lucene',
     ],
     kind: 'web',
     link: 'https://preview.maarchcourrier.com',

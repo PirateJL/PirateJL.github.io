@@ -41,7 +41,7 @@ export const technologies = {
   Git: 'https://git-scm.com',
   Ionic: 'https://ionicframework.com/',
   Docaposte: 'https://www.docaposte.com/',
-  Yousign: 'https://youtrust.com/',
+  Yousign: 'https://yousign.com/',
 } as const satisfies Record<string, string>;
 
 export type Technology = keyof typeof technologies;
