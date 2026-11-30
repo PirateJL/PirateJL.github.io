@@ -7,6 +7,7 @@
     "eyebrow": "The captain",
     "more": "More about me",
     "sphereHint": "Move your cursor over the sphere, or pick a technology.",
+    "sphereScale": "Larger = used in more projects.",
     "sphereTitle": "Tech on board",
     "summary": "<p>The primary area of my interest is app development. My passion for code had begun when I started doing C / C ++ programs for Arduino during my robotics class in high school. Afterwards web development came into play, after my high school degree I discovered mobile development and made my first app to monitor and control air conditioner unit at home.</p><p>After my studies, I had many opportunities to work in different projects (desktop, mobile and web). It allowed me to gain a certain amount of experience, increase my skills and manage a project.</p><p>More about my experience and work you'll find in <a href=\"/en/skills/\">Skills</a> and <a href=\"/en/about/\">About</a>.</p>",
     "title": "What I'm into"
@@ -131,6 +132,7 @@
     "noLink": "No public link yet. This treasure is still buried.",
     "openFull": "Open image {{n}} at full size",
     "prev": "Previous image",
+    "stack": "Built with",
     "viewApp": "View on Google Play",
     "viewPackage": "View on npm",
     "viewSite": "View site"

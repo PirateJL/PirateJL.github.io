@@ -7,6 +7,7 @@
     "eyebrow": "Le capitaine",
     "more": "En savoir plus",
     "sphereHint": "Survolez la sphère, ou choisissez une technologie.",
+    "sphereScale": "Plus grand = utilisé dans plus de projets.",
     "sphereTitle": "Technologies à bord",
     "summary": "<p>Mon principal domaine d'intérêt est le développement d'applications. Ma passion pour la programmation a commencé lorsque j'ai commencé à créer des programmes C / C ++ pour Arduino lors de mon cours de robotique au lycée. Ensuite, le développement web est entré en jeu, après l'obtention de mon diplôme d'études secondaires, j'ai découvert le développement mobile et j'ai créé ma première application pour surveiller et contrôler l'unité de climatisation à la maison.</p><p>Après mes études j'ai eu de nombreuses occasions de travailler sur différents projets (desktop, mobile et web). Cela m'a permis d'acquérir une certaine expérience, d'améliorer mes compétences et de gérer des projets.</p><p>Vous trouverez plus d'informations sur mon expérience et mon travail dans les sections <a href=\"/fr/skills/\">Compétences</a> et <a href=\"/fr/about/\">À propos</a>.</p>",
     "title": "Ce que j'aime"
@@ -131,6 +132,7 @@
     "noLink": "Pas encore de lien public. Ce trésor est encore enterré.",
     "openFull": "Ouvrir l'image {{n}} en taille réelle",
     "prev": "Image précédente",
+    "stack": "Construit avec",
     "viewApp": "Voir sur Google Play",
     "viewPackage": "Voir sur npm",
     "viewSite": "Voir le site"

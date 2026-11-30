@@ -17,7 +17,7 @@ import { SectionHeading } from '../../shared/section-heading';
   templateUrl: './home.html',
 })
 export class HomePage {
-  protected readonly featured = projects.slice((projects.length - 6),  projects.length);
+  protected readonly featured = projects.slice((projects.length - 6),  projects.length).reverse();
 
   constructor() {
     const t = injectT();

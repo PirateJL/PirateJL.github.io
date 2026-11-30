@@ -859,6 +859,28 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   padding-left: 1.25rem;
 }
 
+.project-stack-title {
+  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-stack li {
+  padding: 0.15rem 0.7rem;
+  border: 1px solid rgb(90 62 34 / 0.45);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.25);
+  font-weight: 700;
+}
+
 .project-description h4 {
   margin-top: 1rem;
   font-size: 1.5rem;

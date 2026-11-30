@@ -6,14 +6,14 @@ import { LangPathPipe } from '../core/language';
 import { skillTiers } from '../data/career';
 import { projects } from '../data/projects';
 
-const projectTitles = new Map(projects.map((project) => [project.slug, project.title]));
-
-// Fail at build time (pre-rendering) when a skill points to an unknown project.
-for (const skill of skillTiers.flatMap((tier) => tier.skills)) {
-  for (const slug of skill.projects ?? []) {
-    if (!projectTitles.has(slug)) throw new Error(`Skill "${skill.name}": unknown project "${slug}"`);
-  }
-}
+/** Evidence for a skill: the projects whose stack uses it, in portfolio order. */
+const tiers = skillTiers.map((tier) => ({
+  ...tier,
+  skills: tier.skills.map((name) => ({
+    name,
+    projects: projects.filter((project) => project.stack.includes(name)),
+  })),
+}));
 
 @Component({
   selector: 'div[app-skill-tiers]',
@@ -29,11 +29,11 @@ for (const skill of skillTiers.flatMap((tier) => tier.skills)) {
           @for (skill of tier.skills; track skill.name) {
             <li>
               <span class="skill-name">{{ skill.name }}</span>
-              @if (skill.projects; as slugs) {
+              @if (skill.projects.length) {
                 <span class="skill-proof">
                   {{ 'skills.usedIn' | translate }}
-                  @for (slug of slugs; track slug; let last = $last) {
-                    <a [routerLink]="'projects/' + slug + '/' | langPath">{{ titles.get(slug) }}</a>{{
+                  @for (project of skill.projects; track project.slug; let last = $last) {
+                    <a [routerLink]="'projects/' + project.slug + '/' | langPath">{{ project.title }}</a>{{
                       last ? '' : ','
                     }}
                   }
@@ -47,6 +47,5 @@ for (const skill of skillTiers.flatMap((tier) => tier.skills)) {
   `,
 })
 export class SkillTiers {
-  protected readonly tiers = skillTiers;
-  protected readonly titles = projectTitles;
+  protected readonly tiers = tiers;
 }

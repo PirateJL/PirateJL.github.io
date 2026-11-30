@@ -1,4 +1,5 @@
 import { imageEntry } from './images';
+import type { Technology } from './technologies';
 
 export type ProjectKind = 'web' | 'mobile' | 'package';
 
@@ -8,6 +9,8 @@ export interface Project {
   /** Translation keys (public/i18n/*.json). */
   label: string;
   tags: string[];
+  /** What the project is built with. It feeds the tag sphere sizes and the skill tier evidence. */
+  stack: Technology[];
   kind: ProjectKind;
   /** External link (site, store page, package). Absent when the project is not public yet. */
   link?: string;
@@ -40,46 +43,39 @@ export const linkLabel: Record<ProjectKind, string> = {
   package: 'project.viewPackage',
 };
 
+/** Maarch Courrier and Maarch Parapheur share their stack. */
+const maarchStack: Technology[] = [
+  'PHP',
+  'Angular',
+  'TypeScript',
+  'PostgreSQL',
+  'Angular Material',
+  'Bootstrap',
+  'Font Awesome',
+  'jQuery',
+  'jQuery Typeahead',
+  'TinyMCE',
+  'FPDF',
+  'FPDI',
+  'PDFB',
+  'pdftotext',
+  'TinyButStrong',
+  'Monolog',
+  'Typesense',
+  'Zend Search Lucene',
+];
+
 const images = (slug: string, files: string[]) => files.map((file) => `${slug}/${file}`);
 const numbered = (prefix: string, count: number, ext: string) =>
   Array.from({ length: count }, (_, i) => `${i + 1}-${prefix}.${ext}`);
 
 export const projects: Project[] = [
   {
-    slug: 'maarch-courrier',
-    title: 'Maarch Courrier',
-    label: label.webApplication,
-    tags: [tag.companyProject, tag.openSource],
-    kind: 'web',
-    link: 'https://preview.maarchcourrier.com',
-    description: 'project.desc.maarchCourrier',
-    thumbnail: 'maarch-courrier/logo_only.svg',
-    gallery: images('maarch-courrier', [
-      'maarch-courrier-admin.png',
-      'maarch-courrier-loging.png',
-      'maarch-courrier-admin2.png',
-    ]),
-  },
-  {
-    slug: 'maarch-parapheur',
-    title: 'Maarch Parapheur',
-    label: label.webApplication,
-    tags: [tag.companyProject, tag.openSource],
-    kind: 'web',
-    link: 'https://preview.maarchparapheur.com',
-    description: 'project.desc.maarchParapheur',
-    thumbnail: 'maarch-parapheur/favicon.png',
-    gallery: images('maarch-parapheur', [
-      'maarchparapheur-admin.png',
-      'maarchparapheur-doc-circuit.png',
-      'maarchparapheur-loging.png',
-    ]),
-  },
-  {
     slug: 'isales-pro',
     title: 'iSales Pro',
     label: label.professionalMobileApp,
     tags: [tag.companyProject],
+    stack: ['React Native', 'JavaScript'],
     kind: 'mobile',
     link: 'https://play.google.com/store/apps/details?id=com.iSales_Pro___',
     description: 'project.desc.iSalesPro',
@@ -94,6 +90,7 @@ export const projects: Project[] = [
     title: 'iStock',
     label: label.professionalMobileApp,
     tags: [tag.companyProject],
+    stack: ['React Native', 'JavaScript'],
     kind: 'mobile',
     link: 'https://play.google.com/store/apps/details?id=com.iStock',
     description: 'project.desc.iStock',
@@ -110,6 +107,7 @@ export const projects: Project[] = [
     title: 'iInventaire',
     label: label.professionalMobileApp,
     tags: [tag.companyProject],
+    stack: ['React Native', 'JavaScript'],
     kind: 'mobile',
     link: 'https://play.google.com/store/apps/details?id=com.iinventaire',
     description: 'project.desc.iInventaire',
@@ -125,6 +123,7 @@ export const projects: Project[] = [
     title: 'iNetty Mobile',
     label: label.professionalMobileApp,
     tags: [tag.companyProject],
+    stack: ['React Native', 'JavaScript'],
     kind: 'mobile',
     link: 'https://play.google.com/store/apps/details?id=com.anexys.inetty',
     description: 'project.desc.iNettyMobile',
@@ -135,10 +134,73 @@ export const projects: Project[] = [
     ]),
   },
   {
+    slug: 'maarch-courrier',
+    title: 'Maarch Courrier',
+    label: label.webApplication,
+    tags: [tag.companyProject, tag.openSource],
+    stack: [
+      'PHP',
+      'Angular',
+      'TypeScript',
+      'PostgreSQL',
+      'Angular Material',
+      'Bootstrap',
+      'Font Awesome',
+      'jQuery',
+      'TinyMCE',
+      'FPDF',
+      'FPDI',
+      'PDFB',
+      'pdftotext',
+      'TinyButStrong',
+      'Monolog',
+      'Typesense',
+      'Zend Search Lucene'
+    ],
+    kind: 'web',
+    link: 'https://preview.maarchcourrier.com',
+    description: 'project.desc.maarchCourrier',
+    thumbnail: 'maarch-courrier/logo_only.svg',
+    gallery: images('maarch-courrier', [
+      'maarch-courrier-admin.png',
+      'maarch-courrier-loging.png',
+      'maarch-courrier-admin2.png',
+    ]),
+  },
+  {
+    slug: 'maarch-parapheur',
+    title: 'Maarch Parapheur',
+    label: label.webApplication,
+    tags: [tag.companyProject, tag.openSource],
+    stack: [
+      'PHP',
+      'Angular',
+      'Angular Material',
+      'TypeScript',
+      'PostgreSQL',
+      'Bootstrap',
+      'Font Awesome',
+      'Ionic',
+      'jQuery',
+      'Docaposte',
+      'Yousign',
+    ],
+    kind: 'web',
+    link: 'https://preview.maarchparapheur.com',
+    description: 'project.desc.maarchParapheur',
+    thumbnail: 'maarch-parapheur/favicon.png',
+    gallery: images('maarch-parapheur', [
+      'maarchparapheur-admin.png',
+      'maarchparapheur-doc-circuit.png',
+      'maarchparapheur-loging.png',
+    ]),
+  },
+  {
     slug: 'pacman',
     title: 'Pacman',
     label: label.webGaming,
     tags: [tag.personalProject],
+    stack: ['JavaScript', 'HTML', 'CSS'],
     kind: 'web',
     link: 'https://piratejl.github.io/Pacman-Web-Game',
     description: 'project.desc.pacman',
@@ -150,6 +212,7 @@ export const projects: Project[] = [
     title: 'Archetype ECS Lib',
     label: label.npmPackage,
     tags: [tag.personalProject, tag.webGaming],
+    stack: ['TypeScript'],
     kind: 'package',
     link: 'https://www.npmjs.com/package/archetype-ecs-lib',
     description: 'project.desc.archetypeEcsLib',
@@ -161,6 +224,7 @@ export const projects: Project[] = [
     title: 'Project T.A.',
     label: label.personalMobileApp,
     tags: [tag.personalProject, tag.inDevelopment],
+    stack: ['Python'],
     kind: 'mobile',
     description: 'project.desc.projectTA',
     thumbnail: 'project-ta/classified-stamp.png',

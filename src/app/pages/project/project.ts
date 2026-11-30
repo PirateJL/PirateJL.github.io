@@ -31,6 +31,14 @@ import { TitleText } from '../../shared/title';
               }
             </ul>
             <div class="project-description" [innerHTML]="p.description | translate"></div>
+            @if (p.stack.length) {
+              <h2 class="project-stack-title">{{ 'project.stack' | translate }}</h2>
+              <ul class="project-stack">
+                @for (tech of p.stack; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            }
             @if (p.link) {
               <a class="btn" [href]="p.link" target="_blank" rel="noopener">
                 {{ linkLabel[p.kind] | translate }}

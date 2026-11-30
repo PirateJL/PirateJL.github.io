@@ -10,7 +10,8 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Motion } from '../core/motion';
-import { technologies } from '../data/career';
+import { projects } from '../data/projects';
+import { type Technology, technologies } from '../data/technologies';
 
 interface TagCanvasApi {
   /** Returns nothing; throws when the canvas cannot be used. */
@@ -28,6 +29,13 @@ declare global {
 const CANVAS_ID = 'tag-sphere-canvas';
 const LIST_ID = 'tag-sphere-list';
 
+/** Tag size = number of projects built with the technology (a count, not a self-rating). */
+const tags = (Object.entries(technologies) as [Technology, string][]).map(([name, url]) => ({
+  name,
+  url,
+  projects: projects.filter((project) => project.stack.includes(name)).length,
+}));
+
 /**
  * 3D tag sphere (TagCanvas, LGPL, served from vendor/). The list is real HTML:
  * it shows as chips when the canvas cannot start or JavaScript is off.
@@ -40,16 +48,18 @@ const LIST_ID = 'tag-sphere-list';
   template: `
     <canvas [id]="canvasId" width="500" height="500" aria-hidden="true"></canvas>
     <ul class="tag-list" [id]="listId">
-      @for (tech of technologies; track tech.name) {
+      @for (tag of tags; track tag.name) {
         <li>
-          <a [href]="tech.url" target="_blank" rel="noopener" [attr.data-weight]="tech.weight">{{
-            tech.name
+          <!-- TagCanvas maps the weights to sizes: + 1 keeps the technologies used in no project visible. -->
+          <a [href]="tag.url" target="_blank" rel="noopener" [attr.data-weight]="tag.projects + 1">{{
+            tag.name
           }}</a>
         </li>
       }
     </ul>
     <figcaption class="tag-sphere-hint">
       <span>{{ 'about.sphereTitle' | translate }}</span> ·
+      <span>{{ 'about.sphereScale' | translate }}</span>
       <span>{{ 'about.sphereHint' | translate }}</span>
     </figcaption>
   `,
@@ -58,7 +68,7 @@ export class TagSphere {
   private readonly document = inject(DOCUMENT);
   private readonly motion = inject(Motion);
 
-  protected readonly technologies = technologies;
+  protected readonly tags = tags;
   protected readonly canvasId = CANVAS_ID;
   protected readonly listId = LIST_ID;
   protected readonly ready = signal(false);

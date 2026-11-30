@@ -244,6 +244,21 @@ test('the Skills page groups skills in tiers, with project links as evidence and
   await expect(page.getByRole('heading', { level: 3, name: 'Armes du quotidien' })).toBeVisible();
 });
 
+test('the tag sphere sizes tags by project count, and project pages list their stack', async ({ page }) => {
+  await page.goto('/en/about/');
+  const list = page.locator('#tag-sphere-list');
+  // JavaScript is in 5 projects (weight 6), Typesense in the 2 Maarch projects (weight 3), Docker in none (weight 1).
+  await expect(list.locator('a', { hasText: /^JavaScript$/ })).toHaveAttribute('data-weight', '6');
+  await expect(list.locator('a', { hasText: /^Typesense$/ })).toHaveAttribute('data-weight', '3');
+  await expect(list.locator('a', { hasText: /^Docker$/ })).toHaveAttribute('data-weight', '1');
+  await expect(list.locator('a', { hasText: /^JSON$/ })).toHaveCount(0);
+
+  await page.goto('/en/projects/maarch-parapheur/');
+  await expect(page.getByRole('heading', { level: 2, name: 'Built with' })).toBeVisible();
+  await expect(page.locator('.project-stack li').first()).toHaveText('PHP');
+  await expect(page.locator('.project-stack li', { hasText: 'Typesense' })).toHaveCount(1);
+});
+
 test('the Find me page lists the profiles and the email, without a phone number', async ({ page }) => {
   await page.goto('/en/contact/');
   await expect(page.getByRole('heading', { level: 1, name: 'Where to find me' })).toBeVisible();
