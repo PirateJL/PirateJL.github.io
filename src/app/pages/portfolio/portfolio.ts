@@ -32,10 +32,10 @@ export class PortfolioPage {
 
   constructor() {
     const t = injectT();
-    inject(Seo).update({
+    inject(Seo).update(() => ({
       path: 'portfolio/',
       title: t('meta.portfolioTitle'),
       description: t('meta.portfolioDescription'),
-    });
+    }));
   }
 }

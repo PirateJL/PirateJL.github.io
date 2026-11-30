@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { injectT } from '../core/language';
+import { Language, injectT } from '../core/language';
 import { imageEntry, isSvg } from '../data/images';
 import { Icon } from '../shared/icon';
 import { ProjectImage } from '../shared/project-image';
@@ -25,7 +25,7 @@ import { ProjectImage } from '../shared/project-image';
   selector: 'section[app-carousel]',
   imports: [TranslatePipe, Icon, ProjectImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'carousel', 'aria-roledescription': 'carousel', '[attr.aria-label]': 'galleryLabel' },
+  host: { class: 'carousel', 'aria-roledescription': 'carousel', '[attr.aria-label]': 'galleryLabel()' },
   template: `
     <h2 class="sr-only">{{ 'project.gallery' | translate }}</h2>
     <ul
@@ -86,8 +86,10 @@ export class Carousel {
   /** Image keys: `<slug>/<file>`. */
   readonly images = input.required<string[]>();
 
-  /** Pages are re-created when the language changes, so a one-time translation is enough. */
-  protected readonly galleryLabel = injectT()('project.gallery');
+  private readonly language = inject(Language);
+  private readonly t = injectT();
+  /** Follows the language: the page is reused when it changes. */
+  protected readonly galleryLabel = computed(() => (this.language.current(), this.t('project.gallery')));
   protected readonly current = signal(0);
   protected readonly slides = computed(() =>
     this.images().map((key, index) => {

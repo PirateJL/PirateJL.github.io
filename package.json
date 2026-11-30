@@ -6,7 +6,7 @@
   "description": "Jean-Laurent Duzant's portfolio, a static bilingual site built with Angular.",
   "scripts": {
     "start": "npm run images && ng serve",
-    "build": "npm run images && ng build && node scripts/postbuild.mjs",
+    "build": "npm run images && ng build",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint --fix .",
     "test": "npm run build && playwright test",

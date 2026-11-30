@@ -138,23 +138,33 @@ test.describe('root redirect falls back to English', () => {
   });
 });
 
-test.describe('old URLs keep working', () => {
-  test.use({ locale: 'en-GB' });
-  test('/about.html redirects to the new page', async ({ page }) => {
-    await page.goto('/about.html');
-    await expect(page).toHaveURL(/\/en\/about\/$/);
-  });
-
-  test('/showcase-project.html#<title> redirects to the project page', async ({ page }) => {
-    await page.goto('/showcase-project.html#iSales%20Pro');
-    await expect(page).toHaveURL(/\/en\/projects\/isales-pro\/$/);
-  });
-});
-
 test('unknown URLs get the 404 page', async ({ page }) => {
+  const errors = trackErrors(page);
   const response = await page.goto('/this/page/does/not/exist/');
   expect(response?.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Lost at sea');
+  // The 404 response itself is the only expected console error.
+  expect(errors.filter((e) => !e.includes('404'))).toEqual([]);
+});
+
+test('unknown URLs inside /fr/ get the French 404 page', async ({ page }) => {
+  const response = await page.goto('/fr/cette-page-n-existe-pas/');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Perdu en mer');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+});
+
+test.describe('the saved language wins over the browser language', () => {
+  test.use({ locale: 'en-US' });
+  test('a visit to /fr/ is remembered by the site root, and the root does not overwrite it', async ({
+    page,
+  }) => {
+    await page.goto('/fr/about/');
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/fr\/$/);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/fr\/$/);
+  });
 });
 
 test('language switch keeps the current page, without a full reload', async ({ page }) => {
@@ -248,4 +258,27 @@ test('menu links navigate inside the app without a full reload', async ({ page }
   await expect(page.getByRole('heading', { level: 1, name: 'Skills & Experience' })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { marker?: boolean }).marker)).toBe(true);
   await expect(page).toHaveTitle('Skills · Jean-Laurent Duzant');
+});
+
+test('switching language keeps the page: typed text stays, texts change', async ({ page }) => {
+  await page.goto('/en/contact/');
+  await page.getByLabel('your name').fill('Anne Bonny');
+  await page.getByRole('link', { name: 'Lire en français' }).click();
+  await expect(page).toHaveURL(/\/fr\/contact\/$/);
+  await expect(page.getByLabel('votre nom')).toHaveValue('Anne Bonny');
+  await expect(page.getByLabel('votre e-mail')).toHaveAttribute('placeholder', 'votre e-mail');
+  await expect(page.getByRole('button', { name: 'Envoyer la bouteille' })).toBeVisible();
+});
+
+test('on a project page, the title and gallery label follow the language', async ({ page }) => {
+  await page.goto('/en/projects/isales-pro/');
+  await expect(page.locator('section.carousel')).toHaveAttribute('aria-label', 'Screenshots');
+  await page.getByRole('link', { name: 'Lire en français' }).click();
+  await expect(page).toHaveURL(/\/fr\/projects\/isales-pro\/$/);
+  await expect(page.locator('section.carousel')).toHaveAttribute('aria-label', "Captures d'écran");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /iSales Pro est/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://piratejl.github.io/fr/projects/isales-pro/',
+  );
 });

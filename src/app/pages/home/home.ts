@@ -21,10 +21,10 @@ export class HomePage {
 
   constructor() {
     const t = injectT();
-    inject(Seo).update({
+    inject(Seo).update(() => ({
       path: '',
       title: t('meta.homeTitle'),
       description: t('meta.homeDescription'),
-    });
+    }));
   }
 }

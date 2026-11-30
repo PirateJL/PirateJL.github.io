@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { injectT } from '../core/language';
+import { Language, injectT } from '../core/language';
 import { profile } from '../data/profile';
 import { Icon } from '../shared/icon';
 
@@ -20,18 +20,22 @@ export class ContactLetter {
   protected readonly mailtoAction = `mailto:${profile.email}`;
   protected readonly lastMailto = signal<string | null>(null);
 
+  private readonly language = inject(Language);
   private readonly t = injectT();
 
-  /** Letter parts, shared by the template and the email body (pages are re-created on language change). */
-  protected readonly text = {
-    hello: this.t('contact.letter.hello'),
-    myNameIs: this.t('contact.letter.myNameIs'),
-    yourName: this.t('contact.letter.yourName'),
-    myEmailIs: this.t('contact.letter.myEmailIs'),
-    yourEmail: this.t('contact.letter.yourEmail'),
-    discuss: this.t('contact.letter.discuss'),
-    thisProject: this.t('contact.letter.thisProject'),
-  };
+  /** Letter parts, shared by the template and the email body. Follow the language: the page is reused. */
+  protected readonly text = computed(() => {
+    this.language.current();
+    return {
+      hello: this.t('contact.letter.hello'),
+      myNameIs: this.t('contact.letter.myNameIs'),
+      yourName: this.t('contact.letter.yourName'),
+      myEmailIs: this.t('contact.letter.myEmailIs'),
+      yourEmail: this.t('contact.letter.yourEmail'),
+      discuss: this.t('contact.letter.discuss'),
+      thisProject: this.t('contact.letter.thisProject'),
+    };
+  });
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', Validators.required],
@@ -52,7 +56,7 @@ export class ContactLetter {
 
   private buildMailto(): string {
     const { name, email, project, message } = this.form.getRawValue();
-    const t = this.text;
+    const t = this.text();
     const subject = this.t('contact.subject', { project: project.trim() });
     const body = [
       `${t.hello},`,

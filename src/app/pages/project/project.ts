@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LangPathPipe, injectT } from '../../core/language';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -58,19 +58,19 @@ export class ProjectPage {
   });
 
   constructor() {
-    const seo = inject(Seo);
     const t = injectT();
-    effect(() => {
+    // Re-run by Seo when the language or the project changes.
+    inject(Seo).update(() => {
       const p = this.project();
       const text = t(p.description)
         .replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
-      seo.update({
+      return {
         path: `projects/${p.slug}/`,
         title: `${p.title} · Jean-Laurent Duzant`,
         description: text.length > 160 ? `${text.slice(0, 157)}…` : text,
-      });
+      };
     });
   }
 }

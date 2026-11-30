@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { Language } from './language';
@@ -15,8 +15,9 @@ export interface PageMeta {
 
 /**
  * Sets the title, description, canonical, hreflang and Open Graph tags of the current page.
- * Pages call `update()` in their constructor (translations are loaded by then); pre-rendering
- * writes the tags into the static HTML.
+ * Pages call `update(() => ({ … }))` in their constructor. The function runs again when the language
+ * changes (pages are reused across languages) or when a signal it reads changes.
+ * Pre-rendering writes the tags into the static HTML.
  */
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -28,7 +29,21 @@ export class Seo {
   /** Current page path, read by the header's language switch. `null` hides the switch. */
   readonly path = signal<string | null>('');
 
-  update(page: PageMeta): void {
+  private readonly page = signal<(() => PageMeta) | null>(null);
+
+  constructor() {
+    effect(() => {
+      const page = this.page();
+      this.language.current(); // Re-apply when the language changes.
+      if (page) this.apply(page());
+    });
+  }
+
+  update(page: () => PageMeta): void {
+    this.page.set(page);
+  }
+
+  private apply(page: PageMeta): void {
     const lang = this.language.current();
     const alternates = page.alternates ?? true;
     const url = pageUrl(lang, page.path);

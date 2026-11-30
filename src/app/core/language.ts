@@ -1,6 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, Injectable, PLATFORM_ID, Pipe, PipeTransform, inject, signal } from '@angular/core';
-import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
+import { ActivatedRouteSnapshot, CanMatchFn, ResolveFn } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, tap } from 'rxjs';
 
@@ -19,12 +19,13 @@ export class Language {
 
   readonly current = signal<Lang>('en');
 
-  use(lang: Lang): Observable<unknown> {
+  /** `remember: false` for pages that are not a language choice (site root, 404). */
+  use(lang: Lang, { remember = true } = {}): Observable<unknown> {
     return this.translate.use(lang).pipe(
       tap(() => {
         this.current.set(lang);
         this.document.documentElement.setAttribute('lang', lang);
-        if (!this.isBrowser) return;
+        if (!this.isBrowser || !remember) return;
         try {
           localStorage.setItem('lang', lang); // Read by the root redirect page.
         } catch {
@@ -52,13 +53,17 @@ export class Language {
 }
 
 /**
- * Loads the translations of the route's language (`data.lang`) before the page renders,
- * so no untranslated key ever shows.
+ * Loads the translations of the route's language (the `:lang` parameter, else `data.lang`) before the
+ * page renders, so no untranslated key ever shows. It runs again when `:lang` changes (language switch).
+ * `data.remember: false` keeps the visitor's saved language (site root, 404).
  */
 export const languageResolver: ResolveFn<unknown> = (route: ActivatedRouteSnapshot) => {
-  const lang = route.data['lang'];
-  return inject(Language).use(isLang(lang) ? lang : LANGS[0]);
+  const lang = route.params['lang'] ?? route.data['lang'];
+  return inject(Language).use(isLang(lang) ? lang : LANGS[0], { remember: route.data['remember'] !== false });
 };
+
+/** `:lang` only matches a supported language; anything else falls through to the English 404 page. */
+export const langMatcher: CanMatchFn = (_route, segments) => isLang(segments[0]?.path);
 
 /** `'about/' | langPath` → `/en/about/` (or `/fr/about/`). Impure: follows language changes. */
 @Pipe({ name: 'langPath', pure: false })
@@ -70,7 +75,11 @@ export class LangPathPipe implements PipeTransform {
   }
 }
 
-/** Synchronous translator for TypeScript code. Use it once translations are loaded (pages, after the resolver). */
+/**
+ * Synchronous translator for TypeScript code, usable once translations are loaded (after the resolver).
+ * Pages are reused when the language changes: call it inside a `computed`/`effect` that reads
+ * `Language.current()`, so the text follows the switch.
+ */
 export function injectT(): (key: string, params?: Record<string, unknown>) => string {
   const translate = inject(TranslateService);
   return (key, params) => String(translate.instant(key, params));

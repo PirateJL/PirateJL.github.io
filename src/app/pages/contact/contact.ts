@@ -33,10 +33,10 @@ import { SectionHeading } from '../../shared/section-heading';
 export class ContactPage {
   constructor() {
     const t = injectT();
-    inject(Seo).update({
+    inject(Seo).update(() => ({
       path: 'contact/',
       title: t('meta.contactTitle'),
       description: t('meta.contactDescription'),
-    });
+    }));
   }
 }

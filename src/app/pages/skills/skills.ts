@@ -46,10 +46,10 @@ import { SectionHeading } from '../../shared/section-heading';
 export class SkillsPage {
   constructor() {
     const t = injectT();
-    inject(Seo).update({
+    inject(Seo).update(() => ({
       path: 'skills/',
       title: t('meta.skillsTitle'),
       description: t('meta.skillsDescription'),
-    });
+    }));
   }
 }

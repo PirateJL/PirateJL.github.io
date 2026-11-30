@@ -30,10 +30,10 @@ import { SectionHeading } from '../../shared/section-heading';
 export class AboutPage {
   constructor() {
     const t = injectT();
-    inject(Seo).update({
+    inject(Seo).update(() => ({
       path: 'about/',
       title: t('meta.aboutTitle'),
       description: t('meta.aboutDescription'),
-    });
+    }));
   }
 }

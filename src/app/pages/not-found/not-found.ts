@@ -30,11 +30,11 @@ import { ShipWheel } from '../../shared/art/ship-wheel';
 export class NotFoundPage {
   constructor() {
     const t = injectT();
-    inject(Seo).update({
+    inject(Seo).update(() => ({
       path: '',
       alternates: false,
       title: t('notFound.pageTitle'),
       description: t('notFound.text'),
-    });
+    }));
   }
 }

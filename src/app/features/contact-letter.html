@@ -10,14 +10,14 @@
   (ngSubmit)="send()"
 >
   <h2>{{ 'contact.pitch' | translate }}</h2>
-  <p>{{ text.hello }},</p>
+  <p>{{ text().hello }},</p>
   <!-- prettier-ignore -->
   <p>
-    {{ text.myNameIs }}
-    <input class="ink-input" type="text" name="name" formControlName="name" autocomplete="name" required [placeholder]="text.yourName" [attr.aria-label]="text.yourName" />, {{ text.myEmailIs }}
-    <input class="ink-input wide" type="email" name="email" formControlName="email" autocomplete="email" required [placeholder]="text.yourEmail" [attr.aria-label]="text.yourEmail" />
-    {{ text.discuss }}
-    <input class="ink-input wide" type="text" name="project" formControlName="project" required [placeholder]="text.thisProject" [attr.aria-label]="text.thisProject" />.
+    {{ text().myNameIs }}
+    <input class="ink-input" type="text" name="name" formControlName="name" autocomplete="name" required [placeholder]="text().yourName" [attr.aria-label]="text().yourName" />, {{ text().myEmailIs }}
+    <input class="ink-input wide" type="email" name="email" formControlName="email" autocomplete="email" required [placeholder]="text().yourEmail" [attr.aria-label]="text().yourEmail" />
+    {{ text().discuss }}
+    <input class="ink-input wide" type="text" name="project" formControlName="project" required [placeholder]="text().thisProject" [attr.aria-label]="text().thisProject" />.
   </p>
   <label class="sr-only" for="contact-message">{{ 'contact.message' | translate }}</label>
   <textarea
