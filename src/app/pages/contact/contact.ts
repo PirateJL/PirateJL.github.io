@@ -29,7 +29,30 @@ import { SectionHeading } from '../../shared/section-heading';
           <p class="lead">{{ 'contact.lead' | translate }}</p>
         </header>
         <section app-sea-chart></section>
-        
+
+        <!-- Plain links too: they are in the pre-rendered HTML, work without JavaScript and keep rel="me". -->
+        <ul class="ports">
+          @for (social of socials; track social.name) {
+            <li class="port">
+              <svg class="port-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path [attr.d]="social.iconPath" />
+              </svg>
+              <h2>
+                <a [href]="social.url" target="_blank" rel="noopener me">{{ social.name }}</a>
+              </h2>
+              <p class="port-handle">{{ social.handle }}</p>
+              <p>{{ social.description | translate }}</p>
+            </li>
+          }
+          <li class="port">
+            <app-icon class="port-icon" name="mail" />
+            <h2>
+              <a [href]="'mailto:' + profile.email">{{ 'contact.email' | translate }}</a>
+            </h2>
+            <p class="port-handle">{{ profile.email }}</p>
+            <p>{{ 'contact.channels.email' | translate }}</p>
+          </li>
+        </ul>
       </div>
     </section>
   `,
