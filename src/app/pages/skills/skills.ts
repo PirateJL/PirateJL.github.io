@@ -3,13 +3,13 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { injectT } from '../../core/language';
 import { Seo } from '../../core/seo';
-import { SkillBars } from '../../features/skill-bars';
+import { SkillTiers } from '../../features/skill-tiers';
 import { Timeline } from '../../features/timeline';
 import { SectionHeading } from '../../shared/section-heading';
 
 @Component({
   selector: 'app-skills-page',
-  imports: [TranslatePipe, SkillBars, Timeline, SectionHeading],
+  imports: [TranslatePipe, SkillTiers, Timeline, SectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section page-header">
@@ -25,7 +25,7 @@ import { SectionHeading } from '../../shared/section-heading';
         </div>
         <div>
           <h2 class="sr-only">{{ 'skills.toolsTitle' | translate }}</h2>
-          <ul app-skill-bars></ul>
+          <div app-skill-tiers></div>
         </div>
       </div>
     </section>

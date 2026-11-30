@@ -229,6 +229,21 @@ test('tag sphere starts', async ({ page }) => {
   await expect(page.locator('[data-tag-sphere]')).toHaveAttribute('data-ready', 'true');
 });
 
+test('the Skills page groups skills in tiers, with project links as evidence and no scores', async ({
+  page,
+}) => {
+  await page.goto('/en/skills/');
+  for (const name of ['Daily weapons', 'Trusted tools', 'Charted waters']) {
+    await expect(page.getByRole('heading', { level: 3, name })).toBeVisible();
+  }
+  await expect(page.getByRole('meter')).toHaveCount(0);
+  await page.locator('.skill-tiers').getByRole('link', { name: 'Maarch Parapheur' }).first().click();
+  await expect(page).toHaveURL(/\/en\/projects\/maarch-parapheur\/$/);
+
+  await page.goto('/fr/skills/');
+  await expect(page.getByRole('heading', { level: 3, name: 'Armes du quotidien' })).toBeVisible();
+});
+
 test('the Find me page lists the profiles and the email, without a phone number', async ({ page }) => {
   await page.goto('/en/contact/');
   await expect(page.getByRole('heading', { level: 1, name: 'Where to find me' })).toBeVisible();

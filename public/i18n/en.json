@@ -143,8 +143,23 @@
     "eyebrow": "Knowing the ropes",
     "logEyebrow": "Captain's log",
     "logTitle": "Ports of call",
+    "tiers": {
+      "daily": {
+        "meaning": "I use these every day at work.",
+        "title": "Daily weapons"
+      },
+      "comfortable": {
+        "meaning": "Used in production. I am at ease with them.",
+        "title": "Trusted tools"
+      },
+      "familiar": {
+        "meaning": "Used before. I can get back up to speed fast.",
+        "title": "Charted waters"
+      }
+    },
     "title": "Skills & Experience",
-    "toolsTitle": "Tools of the trade"
+    "toolsTitle": "Tools of the trade",
+    "usedIn": "Used in"
   },
   "tag": {
     "companyProject": "Company Project",

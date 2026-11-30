@@ -1026,40 +1026,68 @@ html[data-motion='paused'] .motion-toggle .icon-play {
 }
 
 /* ---------- Skills ---------- */
-.skill-bars {
+.skill-tiers {
   display: grid;
-  gap: 1.1rem;
-  margin: 0;
+  gap: 1.5rem;
   padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.skill-tier {
+  animation: rise 0.6s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.15s);
+}
+
+.skill-tier h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--rum);
+}
+
+.skill-tier-meaning {
+  margin: 0.1rem 0 0.6rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.skill-bar-head {
+.skill-list li {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.3rem;
+  flex-direction: column;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgb(90 62 34 / 0.45);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+/* A skill with evidence becomes a small card: the project links sit under its name. */
+.skill-list li:has(.skill-proof) {
+  border-radius: 10px;
+}
+
+.skill-name {
   font-weight: 700;
 }
 
-.skill-bar-track {
-  height: 0.85rem;
-  padding: 2px;
-  border-radius: 999px;
-  background: var(--rope);
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+.skill-proof {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
 }
 
-.skill-bar-fill {
-  width: var(--level);
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--rum), var(--rum-light));
-  animation: fill 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes fill {
+@keyframes rise {
   from {
-    width: 0;
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
 
@@ -1817,7 +1845,7 @@ html[data-motion='paused'] *::after {
 }
 
 /* Entrance animations would freeze on their first frame: skip them instead. */
-html[data-motion='paused'] .skill-bar-fill {
+html[data-motion='paused'] .skill-tier {
   animation: none !important;
 }
 

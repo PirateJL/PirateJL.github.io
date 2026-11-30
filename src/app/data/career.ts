@@ -25,15 +25,51 @@ export const technologies: { name: string; weight: number; url: string }[] = [
   { name: 'Git', weight: 78, url: 'https://git-scm.com' },
 ];
 
-/** Skill bars on the Skills page (level in %). */
-export const skillLevels: { name: string; level: number }[] = [
-  { name: 'React Native', level: 85 },
-  { name: 'Angular', level: 83 },
-  { name: 'Front-end', level: 80 },
-  { name: 'Android Studio', level: 70 },
-  { name: 'Back-end', level: 70 },
-  { name: 'Visual Studio', level: 70 },
-  { name: 'Xcode', level: 50 },
+/**
+ * Skill tiers on the Skills page, grouped by how the skill is used, not by a self-rated score.
+ * `title` and `meaning` are translation keys. `projects` lists project slugs (data/projects.ts) as evidence.
+ */
+export interface SkillTier {
+  title: string;
+  meaning: string;
+  skills: { name: string; projects?: string[] }[];
+}
+
+const maarch = ['maarch-courrier', 'maarch-parapheur'];
+const mobileApps = ['isales-pro', 'istock', 'iinventaire', 'inetty-mobile']
+
+export const skillTiers: SkillTier[] = [
+  {
+    title: 'skills.tiers.daily.title',
+    meaning: 'skills.tiers.daily.meaning',
+    skills: [
+      { name: 'PHP', projects: maarch },
+      { name: 'TypeScript', projects: ['archetype-ecs-lib'] },
+      { name: 'PostgreSQL' },
+      { name: 'Git' },
+      { name: 'Docker' },
+    ],
+  },
+  {
+    title: 'skills.tiers.comfortable.title',
+    meaning: 'skills.tiers.comfortable.meaning',
+    skills: [
+      { name: 'Angular', projects: maarch },
+      { name: 'JavaScript', projects: ['pacman'] },
+      { name: 'Node.js' },
+      { name: 'Python' },
+    ],
+  },
+  {
+    title: 'skills.tiers.familiar.title',
+    meaning: 'skills.tiers.familiar.meaning',
+    skills: [
+      { name: 'React Native', projects: mobileApps}, 
+      { name: 'Kotlin' }, 
+      { name: 'Swift' }, 
+      { name: 'Java' }, 
+    ],
+  },
 ];
 
 export interface Job {

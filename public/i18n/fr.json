@@ -143,8 +143,23 @@
     "eyebrow": "Les ficelles du métier",
     "logEyebrow": "Journal de bord",
     "logTitle": "Mes escales",
+    "tiers": {
+      "daily": {
+        "meaning": "Je les utilise chaque jour au travail.",
+        "title": "Armes du quotidien"
+      },
+      "comfortable": {
+        "meaning": "Utilisés en production. Je les maîtrise.",
+        "title": "Outils de confiance"
+      },
+      "familiar": {
+        "meaning": "Déjà pratiqués. Je peux vite m'y remettre.",
+        "title": "Eaux connues"
+      }
+    },
     "title": "Compétences & Expérience",
-    "toolsTitle": "Outils du métier"
+    "toolsTitle": "Outils du métier",
+    "usedIn": "Utilisé dans"
   },
   "tag": {
     "companyProject": "Projet d'entreprise",
