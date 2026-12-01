@@ -1,0 +1,10 @@
+dist/
+.angular/
+out-tsc/
+node_modules/
+public/vendor/
+public/img/projects/
+playwright-report/
+test-results/
+package-lock.json
+src/app/data/image-manifest.json

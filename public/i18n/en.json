@@ -1,0 +1,259 @@
+{
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "about": {
+    "body": "<p>A Full-Stack Developer located in Paris. I have a serious interest in making/maintaining applications. <br>Ever since I discovered <a href=\"https://www.qt.io/product/development-tools\" target=\"_blank\">Qt Creator</a> in the years of after high school, my passion for Apps in general began (Desktop, Mobile or Web) <br>Create interesting and useful apps for daily use by users.<br><br>Well-organized person, problem solver, independent employee who can work in a team in agile mode.<br>Outside of coding, I play games like World of Tanks, enjoy outdoor activities such as running and watch crime TV shows.<br><br>More about my experience and work you'll find in <a href=\"/en/skills/\">Skills</a> and <a href=\"/en/portfolio/\">Portfolio</a>.</p>",
+    "eyebrow": "The captain",
+    "more": "More about me",
+    "sphereHint": "Move your cursor over the sphere, or pick a technology.",
+    "sphereScale": "Larger = used in more projects.",
+    "sphereTitle": "Tech on board",
+    "summary": "<p>The primary area of my interest is app development. My passion for code had begun when I started doing C / C ++ programs for Arduino during my robotics class in high school. Afterwards web development came into play, after my high school degree I discovered mobile development and made my first app to monitor and control air conditioner unit at home.</p><p>After my studies, I had many opportunities to work in different projects (desktop, mobile and web). It allowed me to gain a certain amount of experience, increase my skills and manage a project.</p><p>More about my experience and work you'll find in <a href=\"/en/skills/\">Skills</a> and <a href=\"/en/about/\">About</a>.</p>",
+    "title": "What I'm into"
+  },
+  "contact": {
+    "channels": {
+      "codepen": "Front-end experiments.",
+      "email": "For a longer message.",
+      "github": "Code and open source projects.",
+      "instagram": "Life away from the keyboard.",
+      "linkedin": "Career and experience."
+    },
+    "chart": {
+      "close": "Close the port card",
+      "hint": "Drag to explore. Pinch, Ctrl + scroll, double-click or the buttons to zoom. Pick an island to visit its port.",
+      "island": "{{island}}, port of {{port}}",
+      "islands": {
+        "codepen": "Inkpen Atoll",
+        "email": "Bottle Bay",
+        "github": "Kraken's Hub",
+        "instagram": "Spyglass Isle",
+        "linkedin": "Chain-Link Key"
+      },
+      "keys": "Chart: arrow keys to move, + and − to zoom, 0 to see it all",
+      "krakens": "Here be krakens",
+      "label": "Sea chart of the ports where you can find me",
+      "reset": "Show the whole chart",
+      "sail": "Set sail",
+      "title": "The PirateJL Archipelago",
+      "youAreHere": "You are here",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "email": "Email",
+    "eyebrow": "Ports of call",
+    "lead": "I'm not taking freelance work at the moment. To talk about code, open source or one of my projects, you can find me in these ports.",
+    "letter": {
+      "discuss": "and I would like to discuss about",
+      "hello": "Hello",
+      "myEmailIs": "my e-mail address is",
+      "myNameIs": "My name is",
+      "thisProject": "this project",
+      "yourEmail": "your email",
+      "yourName": "your name"
+    },
+    "message": "Your message",
+    "messagePlaceholder": "Tell me about your project…",
+    "note": "Sending opens your email app with the message ready to go.",
+    "pitch": "Pitch Me",
+    "send": "Send the bottle",
+    "subject": "Portfolio: {{project}}",
+    "teaser": "Not taking freelance work for now, but always happy to talk about code.",
+    "title": "Where to find me"
+  },
+  "footer": {
+    "builtWith": "Built with Angular.",
+    "madeBy": "Charted with ♥ by Jean-Laurent Duzant"
+  },
+  "hero": {
+    "ahoy": "Ahoy!",
+    "ctaContact": "Where to find me",
+    "ctaWork": "Open the treasure chest",
+    "iam": "I'm Jean-Laurent,",
+    "scroll": "Scroll down",
+    "specialty": "Specialized in mobile and web app development"
+  },
+  "meta": {
+    "aboutDescription": "Who is Jean-Laurent Duzant? A full-stack developer in Paris, passionate about desktop, mobile and web apps.",
+    "aboutTitle": "About · Jean-Laurent Duzant",
+    "contactDescription": "Find Jean-Laurent Duzant, full-stack developer in Paris, on LinkedIn, GitHub, CodePen and Instagram.",
+    "contactTitle": "Find me · Jean-Laurent Duzant",
+    "homeDescription": "Portfolio of Jean-Laurent Duzant, full-stack developer in Paris: mobile and web apps, open-source products and personal projects.",
+    "homeTitle": "Jean-Laurent Duzant · Full-Stack Developer",
+    "portfolioDescription": "Projects by Jean-Laurent Duzant: Maarch Courrier, Maarch Parapheur, mobile apps, games and npm packages.",
+    "portfolioTitle": "The Treasure Chest · Jean-Laurent Duzant",
+    "sailDescription": "A mini 3D sailing game built with three.js and archetype-ecs-lib: read the wind, trim the sail and race through five gates.",
+    "sailTitle": "Trade Winds, a sailing mini game · Jean-Laurent Duzant",
+    "skillsDescription": "Skills, tools and work experience of Jean-Laurent Duzant, full-stack developer.",
+    "skillsTitle": "Skills · Jean-Laurent Duzant"
+  },
+  "motion": {
+    "pause": "Pause animations",
+    "play": "Play animations"
+  },
+  "nav": {
+    "about": "About",
+    "contact": "Find me",
+    "home": "Home",
+    "label": "Main navigation",
+    "menu": "Menu",
+    "otherLanguageShort": "FR",
+    "portfolio": "Portfolio",
+    "skills": "Skills",
+    "switchLanguage": "Lire en français"
+  },
+  "notFound": {
+    "pageTitle": "Lost at sea · 404",
+    "text": "This page sank to the bottom of the ocean.",
+    "title": "Lost at sea"
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "intro": "<p>Every project I have worked on, from company products to personal side quests. Pick a treasure to see the screenshots and the details.</p>",
+    "seeAll": "See all the treasure",
+    "summary": "<p>A small presentation of my projects. I did them all together with amazing colleagues. <br>This is the start of my album projects. Interested in seeing more? Visit <a href=\"/en/portfolio/\">my work</a> page.</p>",
+    "title": "The Treasure Chest"
+  },
+  "project": {
+    "back": "Back to the treasure chest",
+    "desc": {
+      "archetypeEcsLib": "<p>A tiny <strong>archetype-based ECS</strong> (Entity Component System) for TypeScript.</p><ul><li><strong>Archetypes (tables)</strong> store entities in a <strong>SoA</strong> layout (one column per component type).</li><li><strong>Queries</strong> iterate matching archetypes efficiently.</li><li><strong>Commands</strong> let you <strong>defer structural changes</strong> (spawn/despawn/add/remove) safely.</li><li><strong>Resources (singletons)</strong> store <strong>global world state</strong> (Input, Time, Config, Asset caches…) keyed by type, without using entities.</li><li><strong>Events</strong> transient messages (Hit happened, Click happened, Play sound).</li><li>A minimal <strong>Schedule</strong> runs systems by phases and flushes commands between phases.</li></ul><p>Exports are defined in <code>index.ts</code>:</p><ul><li><code>Types</code>, <code>TypeRegistry</code>, <code>Commands</code>, <code>World</code>, <code>Schedule</code></li></ul><p>The full documentation is at <a href=\"https://piratejl.github.io/archetype-ecs-lib/latest/\">https://piratejl.github.io/archetype-ecs-lib/latest/</a>  </p><p>Can view the <a href=\"https://piratejl.github.io/archetype-ecs-lib/latest/changelog/\">Changelog here</a></p>",
+      "iInventaire": "iInventaire is a warehouse management application on a Zebra PDA developed by Big Data Consulting. The application allows your warehouse personnel to update their inventories directly on the PDA.<br>The application has the following features :<ul><li>Authentication</li><li>Stock Correction</li><li>Stock Transfer</li><li>Sync Pending</li><li>SSH Connection</li><li>File System Manager</li><li>Encryption/Decryption Manager</li><li>\"Dollibar Lot/Serial Numbers\" Module</li></ul>",
+      "iNettyMobile": "iNetty is a simple and intuitive application that allows you to simplify the planning and management of your field interventions while increasing your productivity. With our solution, you can schedule your interventions, saving time and optimizing your productivity. iNetty's automatic planning tunnel makes handling your interventions easier, allowing you to efficiently manage your schedules, technicians, and teams. Our application offers real-time synchronization, enabling you to access data related to interventions and the customer database registered with your client. Simplify the planning of your interventions with iNetty and optimize your productivity now.",
+      "iSalesPro": "iSales Pro is a comprehensive commercial management and order-taking solution specially designed to simplify the sales process for your customers and sales agents. With iSales, you benefit from an intuitive and user-friendly platform that allows your customers to place orders easily, whether it's from a tablet or a mobile phone.",
+      "iStock": "iStock is a warehouse management application on a Zebra PDA developed by Big Data Consulting. The application allows your warehouse personnel to prepare orders before they are sent out by a delivery person directly on the PDA. It has been specially designed for professionals. It is a one-of-a-kind software.<br>The application has the following features :<ul><li>Identification</li><li>Synchronization</li><li>Local Database</li><li>Order Preparation Management</li><li>Shipment Management</li><li>Inventory Management (with Lot/Serial Number)</li><li>Contact Support</li></ul>",
+      "maarchCourrier": "<b>Maarch Courrier</b> is a comprehensive Electronic Document Management (EDM) and Electronic Mail Management (EMM) system.<br>It handles Incoming, Outgoing, Internal mail, as well as EDM documents with extensive functionality.<br>Maarch Courrier is ready to use, <b>completely free</b>, and suitable for both simple and complex needs.<br>This guide is tailored for the online demonstration at https://demo.maarchcourrier.com.<br>It showcases the application configured for managing mail and documents for an organization. Follow the steps in order to make the most of the guide!<br>You can find a wealth of useful information about Maarch Courrier on our websites: <ul><li>A product of the company <a href=\"https://maarch.com/maarch-courrier\" target=\"_blank\">Maarch</a></li><li>Technical Requirements (Server and Client Workstation): <a href=\"https://docs.maarch.org/MaarchCourrier/guat/guat_prerequisites/home.html\" target=\"_blank\">See Requirements</a></li><li>Administrator Manual <a href=\"https://docs.maarch.org/MaarchCourrier\" target=\"_blank\">https://docs.maarch.org/MaarchCourrier</a></li><li>Maarch Community: <a href=\"https://community.maarch.org\" target=\"_blank\">https://community.maarch.org</a></li></ul>",
+      "maarchParapheur": "Maarch Parapheur responds to these needs with the open-source electronic signature tool. Whether you are a local authority, government agency with or without Maarch Courrier, or any other organization with these needs, this solution is designed for you.<br>Derived from new technologies specialized in the ergonomics of business software such as Angular, the electronic signature tool offers a smooth and user-friendly interface.<br>Connected to Maarch Courrier or fully autonomous, this latest-generation electronic signature tool allows annotation, electronic signing, signature in pen mode, and electronic certification of any PDF document, for all participants in the process.<h4>Main Features of Maarch Parapheur</h4><ul><li>Annotation and handwriting</li><li>Electronic signature</li><li>Complete operational environment</li></ul>You can find a wealth of useful information about Maarch Parapheur on our websites: <ul><li>A product of the company <a href=\"https://maarch.com/maarch-parapheur/\" target=\"_blank\">Maarch</a></li><li>Technical Requirements (Server and Client Workstation): <a href=\"https://docs.maarch.org/MaarchParapheur/guat/guat_prerequisites/home.html\" target=\"_blank\">See Requirements</a></li><li>Administrator Manual <a href=\"https://docs.maarch.org/MaarchParapheur/\" target=\"_blank\">https://docs.maarch.org/MaarchParapheur/</a></li><li>Maarch Community: <a href=\"https://community.maarch.org\" target=\"_blank\">https://community.maarch.org</a></li></ul>",
+      "pacman": "Creating a fun basic Pacman game on the web :)",
+      "projectTA": "Description under construction..."
+    },
+    "gallery": "Screenshots",
+    "imageAlt": "{{title}}, screenshot {{n}}",
+    "integrations": "Connected to",
+    "next": "Next image",
+    "noLink": "No public link yet. This treasure is still buried.",
+    "openFull": "Open image {{n}} at full size",
+    "playDemo": "Play the demo",
+    "prev": "Previous image",
+    "stack": "Built with",
+    "viewApp": "View on Google Play",
+    "viewPackage": "View on npm",
+    "viewSite": "View site",
+    "viewSource": "View the source code"
+  },
+  "role": {
+    "fullStack": "Full-Stack Developer"
+  },
+  "sail": {
+    "eyebrow": "Mini game",
+    "title": "Trade Winds",
+    "lead": "Sail a small sloop through five gates as fast as you can. Read the wind, trim the sail and chase the gusts.",
+    "intro": "Steer with ← →, trim the sail with ↑ ↓. On a phone, use the buttons.",
+    "start": "Set sail",
+    "loading": "Hoisting the sails…",
+    "noWebgl": "Your browser cannot draw 3D scenes: WebGL is turned off or not supported.",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "fullscreen": "Full screen",
+    "finished": "Finished!",
+    "newBest": "New best time!",
+    "restart": "Sail again",
+    "canvasLabel": "3D view: a small sailing boat on the sea, seen from behind, with buoys and rocky islets.",
+    "hud": {
+      "best": "Best {{time}}",
+      "distance": "{{m}} m to the gate",
+      "gate": "Gate {{n}} of {{total}}",
+      "gatePassed": "Gate {{n}} of {{total}} passed!",
+      "go": "Go! The clock is running.",
+      "gust": "Gust!",
+      "knots": "{{value}} kn",
+      "speed": "Speed",
+      "startGate": "Sail through the gold gate to start the clock",
+      "trim": "Sail out",
+      "wind": "Wind"
+    },
+    "state": {
+      "irons": "In irons: turn away from the wind",
+      "luffing": "Sail flapping: trim in (↑)",
+      "stalled": "Sail too tight: ease out (↓)",
+      "drawing": "Sail drawing well"
+    },
+    "touch": {
+      "port": "Turn left",
+      "starboard": "Turn right",
+      "trimIn": "Trim in",
+      "easeOut": "Ease out"
+    },
+    "help": {
+      "title": "How to sail",
+      "keys": "<li><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>: steer.</li><li><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd>: trim the sail in or ease it out.</li><li><kbd>Esc</kbd> or <kbd>P</kbd>: pause.</li>",
+      "wind": "You cannot sail straight into the wind. When the bow is in the grey wedge of the dial, the sail flaps and the boat stops. To go upwind, zigzag: sail at about 45° to the wind, then turn through it to the other side.",
+      "trim": "Trim the sail to the wind: in when you sail toward the wind, out when the wind is behind you. The message under the dial tells you when it is right. The fastest course is with the wind on the side.",
+      "gusts": "Dark, rippled patches on the water are gusts. Sail into them for extra speed."
+    },
+    "built": {
+      "title": "How it is built",
+      "body": "<p>The game runs on <a href=\"/en/projects/archetype-ecs-lib/\">Archetype ECS Lib</a>, my entity component system for TypeScript, and draws with three.js.</p><p>The boat, the buoys, the rocks and the gusts are entities. Wind, sailing, steering, buoyancy, collisions and the race are systems, run in phases by the library's scheduler. The waves are computed by the same formula on the graphics card and in the buoyancy system, so the boat always sits on the water you see.</p><p>three.js and the game load only when you press “Set sail”.</p>"
+    }
+  },
+  "skills": {
+    "body": "<p>Finished my studies in Paris and began working as a full-stack developer, I am curious and looking for experience in application development with amazing people.<br><br>Today I create successful responsive apps and websites that are fast, easy to use and built with best practices. Mobile development is my main area of expertise, Android Studio, Java, React Native, JS, by making online and offline user friendly apps.<br><br>In my current job, I am part of a team of 4 people (including myself) working on the development and maintenance of 2 open source products, <a href=\"https://www.xelians.fr/nos-solutions/maarch-courrier\" target=\"_blank\">MaarchCourrier </a> and <a href=\"https://www.xelians.fr/nos-solutions/parapheur-electronique\" target=\"_blank\">MaarchParapheur</a>.<br><br>Visit my <a href=\"https://www.linkedin.com/in/jean-laurent-duzant-580287171\" target=\"_blank\">LinkedIn </a>profile for more details or just <a href=\"/en/contact/\">contact </a>me.</p>",
+    "eyebrow": "Knowing the ropes",
+    "logEyebrow": "Captain's log",
+    "logTitle": "Ports of call",
+    "tiers": {
+      "daily": {
+        "meaning": "I use these every day at work.",
+        "title": "Daily weapons"
+      },
+      "comfortable": {
+        "meaning": "Used in production. I am at ease with them.",
+        "title": "Trusted tools"
+      },
+      "familiar": {
+        "meaning": "Used before. I can get back up to speed fast.",
+        "title": "Charted waters"
+      }
+    },
+    "title": "Skills & Experience",
+    "toolsTitle": "Tools of the trade",
+    "usedIn": "Used in"
+  },
+  "tag": {
+    "companyProject": "Company Project",
+    "inDevelopment": "In Development",
+    "npmPackage": "NPM Package",
+    "openSource": "Open Source",
+    "personalMobileApp": "Mobile App - Personal",
+    "personalProject": "Personal Project",
+    "professionalMobileApp": "Mobile App - Professional",
+    "webApplication": "Web Application",
+    "webGaming": "Web Gaming"
+  },
+  "work": {
+    "atos": {
+      "missions": "40% of time consult at Atos by Big Data Consulting.\nMy missions :\n- WorkPackages installation.\n- EDI flow configuration.\n- Debugging EDI flows.",
+      "title": "EDI consultant | Support N3 Tradexpress"
+    },
+    "bdcFullStack": {
+      "missions": "- Produce and analyze specifications.\n- Develop the application from the specifications provided.\n- Provide automatic/unit tests and update the documentation.",
+      "title": "Full stack mobile app developer"
+    },
+    "bdcIntern": {
+      "date": "2019 (6 months)",
+      "missions": "- Creating websites and applications (Android) based on client needs.\n- Maintain and update existing solutions.\n- Participate in the implementation of EDI solutions.",
+      "title": "Web & Mobile developer - Internship"
+    },
+    "maarch2022": {
+      "missions": "- Analyse/Produce new features.\n- Keep existing applications up to date.\n- Help keep the documentation up to date.\n- Provide automatic/unit tests.",
+      "title": "Full stack Angular PHP developer"
+    },
+    "maarch2024": {
+      "missions": "- Analyse/Produce new features and keep existing applications up to date.\n- Move the codebase to a hexagonal architecture (also known as ports and adapters).\n- Write the code test-first, with Test-Driven Development (TDD).",
+      "title": "Back-end developer"
+    },
+    "today": "today"
+  }
+}

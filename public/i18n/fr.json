@@ -1,0 +1,259 @@
+{
+  "a11y": {
+    "skip": "Aller au contenu"
+  },
+  "about": {
+    "body": "<p>Un développeur Full-Stack basé à Paris. J'ai un intérêt sérieux pour la création et la maintenance d'applications. <br>Depuis que j'ai découvert <a href=\"https://www.qt.io/product/development-tools\" target=\"_blank\">Qt Creator</a> après le lycée, ma passion pour les applications en général a commencé (Desktop, Mobile ou Web) <br>Je crée des applications intéressantes et utiles pour une utilisation quotidienne par les utilisateurs.<br><br>Personne bien organisée, résolveur de problèmes, employé indépendant capable de travailler en équipe en mode agile.<br>En dehors du codage, je joue à des jeux comme World of Tanks, j'apprécie les activités de plein air comme la course à pied et je regarde des émissions de télévision criminelles.<br><br>Vous trouverez plus d'informations sur mon expérience et mon travail dans les sections <a href=\"/fr/skills/\">Compétences</a> et <a href=\"/fr/portfolio/\">Portfolio</a>.</p>",
+    "eyebrow": "Le capitaine",
+    "more": "En savoir plus",
+    "sphereHint": "Survolez la sphère, ou choisissez une technologie.",
+    "sphereScale": "Plus grand = utilisé dans plus de projets.",
+    "sphereTitle": "Technologies à bord",
+    "summary": "<p>Mon principal domaine d'intérêt est le développement d'applications. Ma passion pour la programmation a commencé lorsque j'ai commencé à créer des programmes C / C ++ pour Arduino lors de mon cours de robotique au lycée. Ensuite, le développement web est entré en jeu, après l'obtention de mon diplôme d'études secondaires, j'ai découvert le développement mobile et j'ai créé ma première application pour surveiller et contrôler l'unité de climatisation à la maison.</p><p>Après mes études j'ai eu de nombreuses occasions de travailler sur différents projets (desktop, mobile et web). Cela m'a permis d'acquérir une certaine expérience, d'améliorer mes compétences et de gérer des projets.</p><p>Vous trouverez plus d'informations sur mon expérience et mon travail dans les sections <a href=\"/fr/skills/\">Compétences</a> et <a href=\"/fr/about/\">À propos</a>.</p>",
+    "title": "Ce que j'aime"
+  },
+  "contact": {
+    "channels": {
+      "codepen": "Expériences front-end.",
+      "email": "Pour un message plus long.",
+      "github": "Code et projets open source.",
+      "instagram": "La vie loin du clavier.",
+      "linkedin": "Parcours et expérience."
+    },
+    "chart": {
+      "close": "Fermer la fiche du port",
+      "hint": "Faites glisser pour explorer. Pincez, Ctrl + molette, double-clic ou les boutons pour zoomer. Choisissez une île pour visiter son port.",
+      "island": "{{island}}, port de {{port}}",
+      "islands": {
+        "codepen": "Atoll de l'Encrier",
+        "email": "Baie des Bouteilles",
+        "github": "Repaire du Kraken",
+        "instagram": "Île de la Longue-Vue",
+        "linkedin": "Îlot des Chaînes"
+      },
+      "keys": "Carte : flèches pour se déplacer, + et − pour zoomer, 0 pour tout voir",
+      "krakens": "Ici vivent des krakens",
+      "label": "Carte marine des ports où me trouver",
+      "reset": "Voir toute la carte",
+      "sail": "Mettre les voiles",
+      "title": "L'archipel de PirateJL",
+      "youAreHere": "Vous êtes ici",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer"
+    },
+    "email": "E-mail",
+    "eyebrow": "Escales",
+    "lead": "Je ne prends pas de missions freelance pour le moment. Pour parler code, open source ou de l'un de mes projets, vous pouvez me trouver dans ces ports.",
+    "letter": {
+      "discuss": "et j'aimerais discuter de",
+      "hello": "Bonjour",
+      "myEmailIs": "mon adresse e-mail est",
+      "myNameIs": "Je m'appelle",
+      "thisProject": "ce projet",
+      "yourEmail": "votre e-mail",
+      "yourName": "votre nom"
+    },
+    "message": "Votre message",
+    "messagePlaceholder": "Parlez-moi de votre projet…",
+    "note": "L'envoi ouvre votre messagerie avec le message prêt à partir.",
+    "pitch": "Présentez-moi",
+    "send": "Envoyer la bouteille",
+    "subject": "Portfolio : {{project}}",
+    "teaser": "Pas de missions freelance pour le moment, mais toujours partant pour parler code.",
+    "title": "Où me trouver"
+  },
+  "footer": {
+    "builtWith": "Construit avec Angular.",
+    "madeBy": "Cartographié avec ♥ par Jean-Laurent Duzant"
+  },
+  "hero": {
+    "ahoy": "Ohé !",
+    "ctaContact": "Où me trouver",
+    "ctaWork": "Ouvrir le coffre au trésor",
+    "iam": "Je suis Jean-Laurent,",
+    "scroll": "Faites défiler",
+    "specialty": "Spécialisé dans le développement d'applications Mobiles / Web"
+  },
+  "meta": {
+    "aboutDescription": "Qui est Jean-Laurent Duzant ? Un développeur full-stack à Paris, passionné par les applications desktop, mobiles et web.",
+    "aboutTitle": "À propos · Jean-Laurent Duzant",
+    "contactDescription": "Retrouvez Jean-Laurent Duzant, développeur full-stack à Paris, sur LinkedIn, GitHub, CodePen et Instagram.",
+    "contactTitle": "Me trouver · Jean-Laurent Duzant",
+    "homeDescription": "Portfolio de Jean-Laurent Duzant, développeur full-stack à Paris : applications mobiles et web, produits open source et projets personnels.",
+    "homeTitle": "Jean-Laurent Duzant · Développeur Full-Stack",
+    "portfolioDescription": "Projets de Jean-Laurent Duzant : Maarch Courrier, Maarch Parapheur, applications mobiles, jeux et paquets npm.",
+    "portfolioTitle": "Le coffre au trésor · Jean-Laurent Duzant",
+    "sailDescription": "Un mini-jeu de voile en 3D, construit avec three.js et archetype-ecs-lib : lisez le vent, réglez la voile et passez cinq portes.",
+    "sailTitle": "Vents alizés, un mini-jeu de voile · Jean-Laurent Duzant",
+    "skillsDescription": "Compétences, outils et expérience professionnelle de Jean-Laurent Duzant, développeur full-stack.",
+    "skillsTitle": "Compétences · Jean-Laurent Duzant"
+  },
+  "motion": {
+    "pause": "Mettre les animations en pause",
+    "play": "Relancer les animations"
+  },
+  "nav": {
+    "about": "À propos",
+    "contact": "Me trouver",
+    "home": "Accueil",
+    "label": "Navigation principale",
+    "menu": "Menu",
+    "otherLanguageShort": "EN",
+    "portfolio": "Portfolio",
+    "skills": "Compétences",
+    "switchLanguage": "Read in English"
+  },
+  "notFound": {
+    "pageTitle": "Perdu en mer · 404",
+    "text": "Cette page a coulé au fond de l'océan.",
+    "title": "Perdu en mer"
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "intro": "<p>Tous les projets sur lesquels j'ai travaillé, des produits d'entreprise aux quêtes personnelles. Choisissez un trésor pour voir les captures et les détails.</p>",
+    "seeAll": "Voir tout le trésor",
+    "summary": "<p>Une petite présentation de mes projets. Je les ai tous réalisés avec d'incroyables collègues. <br>C'est le début de mon album de projets. Envie d'en voir plus ? Visitez <a href=\"/fr/portfolio/\">ma page de travail</a>.</p>",
+    "title": "Le coffre au trésor"
+  },
+  "project": {
+    "back": "Retour au coffre au trésor",
+    "desc": {
+      "archetypeEcsLib": "<p>A tiny <strong>archetype-based ECS</strong> (Entity Component System) for TypeScript.</p><ul><li><strong>Archetypes (tables)</strong> store entities in a <strong>SoA</strong> layout (one column per component type).</li><li><strong>Queries</strong> iterate matching archetypes efficiently.</li><li><strong>Commands</strong> let you <strong>defer structural changes</strong> (spawn/despawn/add/remove) safely.</li><li><strong>Resources (singletons)</strong> store <strong>global world state</strong> (Input, Time, Config, Asset caches…) keyed by type, without using entities.</li><li><strong>Events</strong> transient messages (Hit happened, Click happened, Play sound).</li><li>A minimal <strong>Schedule</strong> runs systems by phases and flushes commands between phaes.</li></ul><p>Exports are defined in <code>index.ts</code>:</p><ul><li><code>Types</code>, <code>TypeRegistry</code>, <code>Commands</code>, <code>World</code>, <code>Schedule</code></li></ul><p>The full documentation is at <a href=\"https://piratejl.github.io/archetype-ecs-lib/latest/\">https://piratejl.github.io/archetype-ecs-lib/latest/</a>  </p><p>Can view the <a href=\"https://piratejl.github.io/archetype-ecs-lib/latest/changelog/\">Changelog here</a></p>",
+      "iInventaire": "iInventaire est une application de gestion de l'entrepôt sur un PDA Zebra développée par Big Data Consulting. L'application permet à votre personnel d'entrepôt de mettre à jour leurs inventaires directement sur le PDA.<br>L'application dispose des fonctionnalités suivantes :<ul><li>Authentification</li><li>Correction des stocks</li><li>Transfert de stocks</li><li>Synchronisation en attente</li><li>Connexion SSH</li><li>Gestionnaire de système de fichiers</li><li>Gestionnaire de chiffrement/déchiffrement</li><li>Module \"Dollibar Lot/Numéros de série\"</li></ul>",
+      "iNettyMobile": "iInventaire est une application de gestion de l'entrepôt sur un PDA Zebra développée par Big Data Consulting. L'application permet à votre personnel d'entrepôt de mettre à jour leurs inventaires directement sur le PDA.<br>L'application dispose des fonctionnalités suivantes :<ul><li>Authentification</li><li>Correction des stocks</li><li>Transfert de stocks</li><li>Synchronisation en attente</li><li>Connexion SSH</li><li>Gestionnaire de système de fichiers</li><li>Gestionnaire de chiffrement/déchiffrement</li><li>Module \"Dollibar Lot/Numéros de série\"</li></ul>",
+      "iSalesPro": "iSales Pro est une solution complète de gestion commerciale et de prise de commandes spécialement conçue pour simplifier le processus de vente pour vos clients et agents commerciaux. Avec iSales, vous bénéficiez d'une plateforme intuitive et conviviale qui permet à vos clients de passer des commandes facilement, que ce soit depuis une tablette ou un téléphone mobile.",
+      "iStock": "iStock est une application de gestion de l'entrepôt sur un PDA Zebra développée par Big Data Consulting. L'application permet à votre personnel d'entrepôt de préparer les commandes avant qu'elles ne soient envoyées par un livreur directement sur le PDA. Elle a été spécialement conçue pour les professionnels. C'est un logiciel unique en son genre.<br>L'application dispose des fonctionnalités suivantes :<ul><li>Identification</li><li>Synchronisation</li><li>Base de données locale</li><li>Gestion de la préparation des commandes</li><li>Gestion des envois</li><li>Gestion de l'inventaire (avec numéro de lot/numéro de série)</li><li>Assistance</li></ul>",
+      "maarchCourrier": "<b>Maarch Courrier</b> est un système complet de Gestion Électronique de Documents (GED) et de Gestion Électronique de Courrier (GEC).<br>Il traite le courrier Arrivée, Départ, Interne, ainsi que les documents de GED avec une grande richesse fonctionnelle.<br>Maarch Courrier est prêt à l'emploi, <b>entièrement libre</b>, et utilisable pour les besoins simples comme pour les plus complexes.<br>Ce guide est adapté à la démonstration en ligne https://demo.maarchcourrier.com.<br>Il présente l'application paramétrée pour la gestion du courrier et des documents d'une collectivité. Procédez dans l'ordre de façon à ne pas perdre le guide !<br>Vous trouverez sur nos sites de nombreuses informations utiles pour faire plus ample connaissance avec Maarch Courrier : <ul><li>Un produit de l'entreprise <a href=\"https://maarch.com/maarch-courrier/\" target=\"_blank\">Maarch</a></li><li>Prérequis techniques (Serveur et Poste client) : <a href=\"https://docs.maarch.org/MaarchCourrier/guat/guat_prerequisites/home.html\" target=\"_blank\">Voir les prérequis</a></li><li>Manuel Administrateur <a href=\"https://docs.maarch.org/MaarchCourrier/\" target=\"_blank\">https://docs.maarch.org/MaarchCourrier/</a></li><li>Communauté Maarch : <a href=\"https://community.maarch.org\" target=\"_blank\">https://community.maarch.org</a>.</li></ul>",
+      "maarchParapheur": "Maarch Parapheur répond à ces besoins avec l’outil de parapheur électronique open source. Que vous soyez une collectivité ou une administration disposant ou non de Maarch Courrier, ou toute autre organisation ayant ces besoins, cette solution est faite pour vous.<br>Issu de nouvelles technologies spécialisées dans l’ergonomie du logiciel métier telle qu’Angular, le parapheur électronique présente une interface fluide et agréable à la navigation.<br>Connecté à Maarch Courrier ou en totale autonomie, ce parapheur dernière génération permet l’annotation, le paraphe électronique, la signature en mode griffe et avec certificat électronique de n’importe quel document PDF, et ce pour tous les intervenants du circuit.<h4>Les principales fonctionnalités de Maarch Parapheur</h4><ul><li>Annotation et écriture manuscrite</li><li>Signature électronique</li><li>Un environnement opérationnel complet</li></ul>Vous trouverez sur nos sites de nombreuses informations utiles pour faire plus ample connaissance avec Maarch Parapheur : <ul><li>Un produit de l'entreprise <a href=\"https://maarch.com/maarch-parapheur/\" target=\"_blank\">Maarch</a></li><li>Prérequis techniques (Serveur et Poste client) : <a href=\"https://docs.maarch.org/MaarchParapheur/guat/guat_prerequisites/home.html\" target=\"_blank\">Voir les prérequis</a></li><li>Manuel Administrateur <a href=\"https://docs.maarch.org/MaarchParapheur/\" target=\"_blank\">https://docs.maarch.org/MaarchParapheur/</a></li><li>Communauté Maarch : <a href=\"https://community.maarch.org\" target=\"_blank\">https://community.maarch.org</a>.</li></ul>",
+      "pacman": "Créer un jeu Pacman amusant sur le Web :)",
+      "projectTA": "Descriptif en construction..."
+    },
+    "gallery": "Captures d'écran",
+    "imageAlt": "{{title}}, capture {{n}}",
+    "integrations": "Connecté à",
+    "next": "Image suivante",
+    "noLink": "Pas encore de lien public. Ce trésor est encore enterré.",
+    "openFull": "Ouvrir l'image {{n}} en taille réelle",
+    "playDemo": "Jouer à la démo",
+    "prev": "Image précédente",
+    "stack": "Construit avec",
+    "viewApp": "Voir sur Google Play",
+    "viewPackage": "Voir sur npm",
+    "viewSite": "Voir le site",
+    "viewSource": "Voir le code source"
+  },
+  "role": {
+    "fullStack": "Développeur Full-Stack"
+  },
+  "sail": {
+    "eyebrow": "Mini-jeu",
+    "title": "Vents alizés",
+    "lead": "Menez un petit sloop à travers cinq portes, le plus vite possible. Lisez le vent, réglez la voile et chassez les risées.",
+    "intro": "Barrez avec ← →, réglez la voile avec ↑ ↓. Sur téléphone, utilisez les boutons.",
+    "start": "Larguer les amarres",
+    "loading": "On hisse les voiles…",
+    "noWebgl": "Votre navigateur ne peut pas afficher de scène 3D : WebGL est désactivé ou non pris en charge.",
+    "paused": "En pause",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "fullscreen": "Plein écran",
+    "finished": "Arrivée !",
+    "newBest": "Nouveau record !",
+    "restart": "Repartir",
+    "canvasLabel": "Vue 3D : un petit voilier sur la mer, vu de l'arrière, avec des bouées et des îlots rocheux.",
+    "hud": {
+      "best": "Record {{time}}",
+      "distance": "{{m}} m jusqu'à la porte",
+      "gate": "Porte {{n}} sur {{total}}",
+      "gatePassed": "Porte {{n}} sur {{total}} passée !",
+      "go": "Partez ! Le chrono tourne.",
+      "gust": "Risée !",
+      "knots": "{{value}} nœuds",
+      "speed": "Vitesse",
+      "startGate": "Passez la porte dorée pour lancer le chrono",
+      "trim": "Voile choquée",
+      "wind": "Vent"
+    },
+    "state": {
+      "irons": "Face au vent : abattez",
+      "luffing": "La voile faseye : bordez (↑)",
+      "stalled": "Voile trop bordée : choquez (↓)",
+      "drawing": "La voile porte bien"
+    },
+    "touch": {
+      "port": "Tourner à gauche",
+      "starboard": "Tourner à droite",
+      "trimIn": "Border",
+      "easeOut": "Choquer"
+    },
+    "help": {
+      "title": "Comment naviguer",
+      "keys": "<li><kbd>←</kbd> <kbd>→</kbd> ou <kbd>Q</kbd> <kbd>D</kbd> : barrer.</li><li><kbd>↑</kbd> <kbd>↓</kbd> ou <kbd>Z</kbd> <kbd>S</kbd> : border ou choquer la voile.</li><li><kbd>Échap</kbd> ou <kbd>P</kbd> : pause.</li>",
+      "wind": "Impossible de remonter droit dans le vent. Quand l'étrave entre dans le secteur gris du cadran, la voile faseye et le bateau s'arrête. Pour remonter au vent, tirez des bords : naviguez à environ 45° du vent, puis virez de l'autre côté.",
+      "trim": "Réglez la voile selon le vent : bordée quand vous allez vers le vent, choquée quand le vent vient de l'arrière. Le message sous le cadran vous dit quand c'est juste. L'allure la plus rapide est vent de travers.",
+      "gusts": "Les zones sombres et ridées sur l'eau sont des risées. Passez dedans pour gagner de la vitesse."
+    },
+    "built": {
+      "title": "Comment c'est construit",
+      "body": "<p>Le jeu tourne sur <a href=\"/fr/projects/archetype-ecs-lib/\">Archetype ECS Lib</a>, mon entity component system pour TypeScript, et dessine avec three.js.</p><p>Le bateau, les bouées, les rochers et les risées sont des entités. Le vent, la navigation, la barre, la flottaison, les collisions et la course sont des systèmes, exécutés par phases par l'ordonnanceur de la bibliothèque. Les vagues sont calculées par la même formule sur la carte graphique et dans le système de flottaison : le bateau repose toujours sur l'eau que vous voyez.</p><p>three.js et le jeu ne se chargent qu'au clic sur « Larguer les amarres ».</p>"
+    }
+  },
+  "skills": {
+    "body": "<p>J'ai terminé mes études à Paris et j'ai commencé à travailler en tant que développeur full-stack. Je suis curieux et à la recherche d'expérience dans le développement d'applications avec des personnes exceptionnelles.<br><br>Actuellement, je crée des applications et des sites Web réactifs et performants, faciles à utiliser et construits selon les meilleures pratiques. Le développement mobile est ma principale expertise, Android Studio, Java, React Native, JS, en créant des applications conviviales en ligne et hors ligne.<br><br>Dans mon travail actuel, je fais partie d'une équipe de 4 personnes (moi compris) travaillant sur le développement et la maintenance de 2 produits open source, <a href=\"https://www.xelians.fr/nos-solutions/maarch-courrier\" target=\"_blank\">MaarchCourrier </a> et <a href=\"https://www.xelians.fr/nos-solutions/parapheur-electronique\" target=\"_blank\">MaarchParapheur</a>.<br><br>Visitez mon <a href=\"https://www.linkedin.com/in/jean-laurent-duzant-580287171\" target=\"_blank\">profil LinkedIn</a> pour plus de détails ou <a href=\"/fr/contact/\">contactez-moi</a>.</p>",
+    "eyebrow": "Les ficelles du métier",
+    "logEyebrow": "Journal de bord",
+    "logTitle": "Mes escales",
+    "tiers": {
+      "daily": {
+        "meaning": "Je les utilise chaque jour au travail.",
+        "title": "Armes du quotidien"
+      },
+      "comfortable": {
+        "meaning": "Utilisés en production. Je les maîtrise.",
+        "title": "Outils de confiance"
+      },
+      "familiar": {
+        "meaning": "Déjà pratiqués. Je peux vite m'y remettre.",
+        "title": "Eaux connues"
+      }
+    },
+    "title": "Compétences & Expérience",
+    "toolsTitle": "Outils du métier",
+    "usedIn": "Utilisé dans"
+  },
+  "tag": {
+    "companyProject": "Projet d'entreprise",
+    "inDevelopment": "En Développement",
+    "npmPackage": "Paquet NPM",
+    "openSource": "Logiciel Open Source",
+    "personalMobileApp": "Application mobile - Personnelle",
+    "personalProject": "Projet Personnel",
+    "professionalMobileApp": "Application mobile - Professionnelle",
+    "webApplication": "Application Web",
+    "webGaming": "Jeux en ligne"
+  },
+  "work": {
+    "atos": {
+      "missions": "40% du temps de consultation chez Atos par Big Data Consulting.\nMes missions :\n- Installation de WorkPackages.\n- Configuration de flux EDI.\n- Débogage des flux EDI.",
+      "title": "Consultant EDI | Support N3 Tradexpress"
+    },
+    "bdcFullStack": {
+      "missions": "- Production et analyse de spécifications.\n- Développement de l'application à partir des spécifications fournies.\n- Fourniture de tests automatiques/unitaires et mise à jour de la documentation.",
+      "title": "Développeur d'applications mobiles full-stack"
+    },
+    "bdcIntern": {
+      "date": "2019 (6 mois)",
+      "missions": "- Création de sites Web et d'applications (Android) en fonction des besoins des clients.\n- Maintenance et mise à jour des solutions existantes.\n- Participation à la mise en place de solutions EDI.",
+      "title": "Développeur Web & Mobile - Stage"
+    },
+    "maarch2022": {
+      "missions": "- Analyser/produire de nouvelles fonctionnalités.\n- Maintenir à jour les applications existantes.\n- Participer à la mise à jour de la documentation.\n- Fournir des tests automatiques/unitaires.",
+      "title": "Développeur Angular PHP full-stack"
+    },
+    "maarch2024": {
+      "missions": "- Analyser/produire de nouvelles fonctionnalités et maintenir à jour les applications existantes.\n- Faire évoluer le code vers une architecture hexagonale (également appelée « ports et adaptateurs »).\n- Écrire le code en commençant par les tests, avec le développement piloté par les tests (TDD).",
+      "title": "Développeur back-end"
+    },
+    "today": "aujourd'hui"
+  }
+}

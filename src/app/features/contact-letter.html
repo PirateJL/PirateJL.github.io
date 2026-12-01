@@ -1,0 +1,36 @@
+<form
+  class="letter parchment"
+  [formGroup]="form"
+  ngNativeValidate
+  [attr.action]="mailtoAction"
+  method="post"
+  enctype="text/plain"
+  data-contact-form
+  [attr.data-mailto]="lastMailto()"
+  (ngSubmit)="send()"
+>
+  <h2>{{ 'contact.pitch' | translate }}</h2>
+  <p>{{ text().hello }},</p>
+  <!-- prettier-ignore -->
+  <p>
+    {{ text().myNameIs }}
+    <input class="ink-input" type="text" name="name" formControlName="name" autocomplete="name" required [placeholder]="text().yourName" [attr.aria-label]="text().yourName" />, {{ text().myEmailIs }}
+    <input class="ink-input wide" type="email" name="email" formControlName="email" autocomplete="email" required [placeholder]="text().yourEmail" [attr.aria-label]="text().yourEmail" />
+    {{ text().discuss }}
+    <input class="ink-input wide" type="text" name="project" formControlName="project" required [placeholder]="text().thisProject" [attr.aria-label]="text().thisProject" />.
+  </p>
+  <label class="sr-only" for="contact-message">{{ 'contact.message' | translate }}</label>
+  <textarea
+    class="ink-textarea"
+    id="contact-message"
+    name="message"
+    rows="4"
+    formControlName="message"
+    [placeholder]="'contact.messagePlaceholder' | translate"
+  ></textarea>
+  <button class="btn" type="submit">
+    <app-icon name="bottle" />
+    <span>{{ 'contact.send' | translate }}</span>
+  </button>
+  <p class="letter-note">{{ 'contact.note' | translate }}</p>
+</form>
