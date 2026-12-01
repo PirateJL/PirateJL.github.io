@@ -83,6 +83,8 @@
     "homeTitle": "Jean-Laurent Duzant · Full-Stack Developer",
     "portfolioDescription": "Projects by Jean-Laurent Duzant: Maarch Courrier, Maarch Parapheur, mobile apps, games and npm packages.",
     "portfolioTitle": "The Treasure Chest · Jean-Laurent Duzant",
+    "sailDescription": "A mini 3D sailing game built with three.js and archetype-ecs-lib: read the wind, trim the sail and race through five gates.",
+    "sailTitle": "Trade Winds, a sailing mini game · Jean-Laurent Duzant",
     "skillsDescription": "Skills, tools and work experience of Jean-Laurent Duzant, full-stack developer.",
     "skillsTitle": "Skills · Jean-Laurent Duzant"
   },
@@ -132,6 +134,7 @@
     "next": "Next image",
     "noLink": "No public link yet. This treasure is still buried.",
     "openFull": "Open image {{n}} at full size",
+    "playDemo": "Play the demo",
     "prev": "Previous image",
     "stack": "Built with",
     "viewApp": "View on Google Play",
@@ -141,6 +144,59 @@
   },
   "role": {
     "fullStack": "Full-Stack Developer"
+  },
+  "sail": {
+    "eyebrow": "Mini game",
+    "title": "Trade Winds",
+    "lead": "Sail a small sloop through five gates as fast as you can. Read the wind, trim the sail and chase the gusts.",
+    "intro": "Steer with ← →, trim the sail with ↑ ↓. On a phone, use the buttons.",
+    "start": "Set sail",
+    "loading": "Hoisting the sails…",
+    "noWebgl": "Your browser cannot draw 3D scenes: WebGL is turned off or not supported.",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "fullscreen": "Full screen",
+    "finished": "Finished!",
+    "newBest": "New best time!",
+    "restart": "Sail again",
+    "canvasLabel": "3D view: a small sailing boat on the sea, seen from behind, with buoys and rocky islets.",
+    "hud": {
+      "best": "Best {{time}}",
+      "distance": "{{m}} m to the gate",
+      "gate": "Gate {{n}} of {{total}}",
+      "gatePassed": "Gate {{n}} of {{total}} passed!",
+      "go": "Go! The clock is running.",
+      "gust": "Gust!",
+      "knots": "{{value}} kn",
+      "speed": "Speed",
+      "startGate": "Sail through the gold gate to start the clock",
+      "trim": "Sail out",
+      "wind": "Wind"
+    },
+    "state": {
+      "irons": "In irons: turn away from the wind",
+      "luffing": "Sail flapping: trim in (↑)",
+      "stalled": "Sail too tight: ease out (↓)",
+      "drawing": "Sail drawing well"
+    },
+    "touch": {
+      "port": "Turn left",
+      "starboard": "Turn right",
+      "trimIn": "Trim in",
+      "easeOut": "Ease out"
+    },
+    "help": {
+      "title": "How to sail",
+      "keys": "<li><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>: steer.</li><li><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd>: trim the sail in or ease it out.</li><li><kbd>Esc</kbd> or <kbd>P</kbd>: pause.</li>",
+      "wind": "You cannot sail straight into the wind. When the bow is in the grey wedge of the dial, the sail flaps and the boat stops. To go upwind, zigzag: sail at about 45° to the wind, then turn through it to the other side.",
+      "trim": "Trim the sail to the wind: in when you sail toward the wind, out when the wind is behind you. The message under the dial tells you when it is right. The fastest course is with the wind on the side.",
+      "gusts": "Dark, rippled patches on the water are gusts. Sail into them for extra speed."
+    },
+    "built": {
+      "title": "How it is built",
+      "body": "<p>The game runs on <a href=\"/en/projects/archetype-ecs-lib/\">Archetype ECS Lib</a>, my entity component system for TypeScript, and draws with three.js.</p><p>The boat, the buoys, the rocks and the gusts are entities. Wind, sailing, steering, buoyancy, collisions and the race are systems, run in phases by the library's scheduler. The waves are computed by the same formula on the graphics card and in the buoyancy system, so the boat always sits on the water you see.</p><p>three.js and the game load only when you press “Set sail”.</p>"
+    }
   },
   "skills": {
     "body": "<p>Finished my studies in Paris and began working as a full-stack developer, I am curious and looking for experience in application development with amazing people.<br><br>Today I create successful responsive apps and websites that are fast, easy to use and built with best practices. Mobile development is my main area of expertise, Android Studio, Java, React Native, JS, by making online and offline user friendly apps.<br><br>In my current job, I am part of a team of 4 people (including myself) working on the development and maintenance of 2 open source products, <a href=\"https://www.xelians.fr/nos-solutions/maarch-courrier\" target=\"_blank\">MaarchCourrier </a> and <a href=\"https://www.xelians.fr/nos-solutions/parapheur-electronique\" target=\"_blank\">MaarchParapheur</a>.<br><br>Visit my <a href=\"https://www.linkedin.com/in/jean-laurent-duzant-580287171\" target=\"_blank\">LinkedIn </a>profile for more details or just <a href=\"/en/contact/\">contact </a>me.</p>",

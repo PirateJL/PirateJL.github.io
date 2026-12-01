@@ -40,6 +40,7 @@ export const technologies = {
   Docker: 'https://www.docker.com',
   Git: 'https://git-scm.com',
   Ionic: 'https://ionicframework.com/',
+  'three.js': 'https://threejs.org',
 } as const satisfies Record<string, string>;
 
 export type Technology = keyof typeof technologies;

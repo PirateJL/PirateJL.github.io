@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const locales = ['en', 'fr'] as const;
-const pages = ['', 'about/', 'skills/', 'portfolio/', 'contact/', 'projects/isales-pro/'];
+const pages = ['', 'about/', 'skills/', 'portfolio/', 'contact/', 'sail/', 'projects/isales-pro/'];
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function trackErrors(page: Page): string[] {
@@ -407,4 +407,42 @@ test('on a project page, the title and gallery label follow the language', async
     'href',
     'https://piratejl.github.io/fr/projects/isales-pro/',
   );
+});
+
+test('the sailing game loads on click, sails, steers and pauses', async ({ page }) => {
+  const errors = trackErrors(page);
+  const scripts: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') scripts.push(request.url());
+  });
+  await page.goto('/en/projects/archetype-ecs-lib/');
+  await page.getByRole('link', { name: 'Play the demo' }).click();
+  await expect(page).toHaveURL(/\/en\/sail\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Trade Winds' })).toBeVisible();
+
+  // three.js and the game are a separate chunk, fetched only on "Set sail".
+  const before = scripts.length;
+  await page.getByRole('button', { name: 'Set sail' }).click();
+  await expect(page.getByText('Sail through the gold gate to start the clock')).toBeVisible();
+  expect(scripts.length).toBeGreaterThan(before);
+
+  const stage = page.locator('.sail-stage');
+  const hud = async () => JSON.parse((await stage.getAttribute('data-hud')) ?? 'null');
+  // The boat starts on a beam reach, so it picks up speed on its own.
+  await expect.poll(async () => (await hud())?.knots ?? 0, { timeout: 15_000 }).toBeGreaterThan(3);
+
+  // Steering to port turns the bow, so the wind comes from further to starboard.
+  const windBefore = (await hud()).windAngle;
+  await page.keyboard.down('ArrowLeft');
+  await expect
+    .poll(async () => windBefore - (await hud()).windAngle, { timeout: 15_000 })
+    .toBeGreaterThan(10);
+  await page.keyboard.up('ArrowLeft');
+
+  await page.keyboard.press('Escape');
+  const overlay = page.locator('.sail-overlay');
+  await expect(overlay.getByText('Paused')).toBeVisible();
+  await overlay.getByRole('button', { name: 'Resume' }).click();
+  await expect(overlay).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

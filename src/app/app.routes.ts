@@ -10,6 +10,7 @@ import { ContactPage } from './pages/contact/contact';
 import { PortfolioPage } from './pages/portfolio/portfolio';
 import { ProjectPage } from './pages/project/project';
 import { RootPage } from './pages/root/root';
+import { SailPage } from './pages/sail/sail';
 
 /** Matches `projects/:slug` only for known projects; other slugs fall through to the 404 page. */
 function knownProject(_route: unknown, segments: UrlSegment[]): boolean {
@@ -29,6 +30,8 @@ const pages: Routes = [
     loadComponent: () => PortfolioPage,
   },
   { path: 'contact', loadComponent: () => ContactPage },
+  // Lazy: the game page is the only one most visitors never open.
+  { path: 'sail', loadComponent: () => SailPage },
   {
     path: 'projects/:slug',
     canMatch: [knownProject],

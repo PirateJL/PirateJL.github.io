@@ -16,7 +16,8 @@ export type IconName =
   | 'compass'
   | 'plus'
   | 'minus'
-  | 'bottle';
+  | 'bottle'
+  | 'expand';
 
 /** Small 24×24 stroke icons. Decorative by default; pass `label` to expose one to assistive technology. */
 @Component({
@@ -82,6 +83,9 @@ export type IconName =
         }
         @case ('minus') {
           <path d="M5 12h14" stroke-width="2.5" />
+        }
+        @case ('expand') {
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
         }
         @case ('compass') {
           <circle cx="12" cy="12" r="9" />

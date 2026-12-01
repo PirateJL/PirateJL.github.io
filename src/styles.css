@@ -1897,3 +1897,389 @@ html[data-motion='paused'] .skill-tier {
     navigation: none;
   }
 }
+
+/* ---------- Sailing game (features/sail-game.ts) ---------- */
+.sail-game {
+  margin-top: 1.5rem;
+}
+
+.sail-stage {
+  position: relative;
+  height: clamp(26rem, 72vh, 46rem);
+  overflow: hidden;
+  border: 3px solid var(--gold-deep);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 120%, var(--sea-light), transparent 60%),
+    linear-gradient(180deg, #2f6f9a 0%, #cfe3e6 48%, var(--sea) 52%, var(--sea-deep) 100%);
+  box-shadow: var(--shadow-paper);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sail-stage:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.sail-stage:fullscreen {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.sail-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sail-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: rgb(5 15 24 / 0.55);
+  color: var(--foam);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.sail-overlay p {
+  max-width: 34rem;
+  margin: 0;
+}
+
+.sail-overlay-title {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1;
+}
+
+.sail-hud,
+.sail-race {
+  position: absolute;
+  top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgb(232 184 74 / 0.35);
+  border-radius: 12px;
+  background: rgb(5 15 24 / 0.62);
+  color: var(--foam);
+  pointer-events: none;
+}
+
+.sail-hud {
+  left: 0.75rem;
+  width: 13.5rem;
+}
+
+.sail-race {
+  right: 4.25rem;
+  align-items: flex-end;
+  max-width: 15rem;
+  text-align: right;
+}
+
+.sail-hud p,
+.sail-race p {
+  margin: 0;
+}
+
+.sail-dial {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.sail-dial-face {
+  fill: rgb(15 59 82 / 0.7);
+  stroke: var(--gold-deep);
+  stroke-width: 2;
+}
+
+.sail-dial-nogo {
+  fill: rgb(233 246 244 / 0.22);
+}
+
+.sail-dial-wind {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sail-dial-gate {
+  fill: var(--gold);
+  stroke: var(--gold-deep);
+  stroke-width: 1;
+}
+
+.sail-dial-boat {
+  fill: var(--parchment);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.sail-readouts p,
+.sail-trim {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sail-label {
+  color: var(--foam-muted);
+  font-size: 0.9rem;
+}
+
+.sail-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sail-gust {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.sail-trim {
+  align-items: center;
+}
+
+.sail-trim-bar {
+  flex: 1;
+  height: 0.55rem;
+  max-width: 7rem;
+  overflow: hidden;
+  border: 1px solid var(--gold-deep);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.sail-trim-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.sail-state {
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  background: rgb(142 36 32 / 0.75);
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.sail-state.is-good {
+  background: rgb(31 165 154 / 0.55);
+}
+
+.sail-race-goal {
+  color: var(--gold-light);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sail-race-time {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sail-tools {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sail-tool {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: rgb(5 15 24 / 0.62);
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.sail-tool:hover {
+  background: rgb(232 184 74 / 0.2);
+}
+
+.sail-tool .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Hold-to-steer buttons: shown on touch screens only. */
+.sail-touch {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: none;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.sail-touch-button {
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: rgb(5 15 24 / 0.55);
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.sail-touch-button:active {
+  background: rgb(232 184 74 / 0.35);
+}
+
+@media (pointer: coarse) {
+  .sail-touch {
+    display: flex;
+  }
+}
+
+/* Phones: compact panels side by side, the wind readout hidden (the dial shows the wind). */
+@media (max-width: 40rem) {
+  .sail-hud,
+  .sail-race {
+    top: 0.5rem;
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .sail-hud {
+    left: 0.5rem;
+    width: 8rem;
+  }
+
+  .sail-dial {
+    width: 3.8rem;
+    height: 3.8rem;
+  }
+
+  .sail-readouts p:nth-child(2) {
+    display: none;
+  }
+
+  .sail-label,
+  .sail-state {
+    font-size: 0.78rem;
+  }
+
+  .sail-race {
+    right: 3.6rem;
+    max-width: 8.5rem;
+  }
+
+  .sail-race-time {
+    font-size: 1.5rem;
+  }
+
+  .sail-tools {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+}
+
+.sail-help {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.sail-help .parchment {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.sail-help h2 {
+  margin-top: 0;
+}
+
+.sail-keys {
+  padding-left: 1.2rem;
+}
+
+.sail-keys li + li {
+  margin-top: 0.3rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border: 1px solid var(--ink-soft);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.35);
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.sail-toast {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  margin: 0;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  background: rgb(5 15 24 / 0.6);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: sail-toast 1s ease-out both;
+}
+
+@keyframes sail-toast {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Animations paused: show the toast at once instead of freezing it invisible on its first frame. */
+html[data-motion='paused'] .sail-toast {
+  animation: none;
+}

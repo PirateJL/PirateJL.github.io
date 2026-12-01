@@ -28,7 +28,9 @@
     "@fontsource/pirata-one": "^5.3.0",
     "@ngx-translate/core": "^18.1.0",
     "@ngx-translate/http-loader": "^18.1.0",
+    "archetype-ecs-lib": "^1.0.0",
     "rxjs": "~7.8.0",
+    "three": "^0.187.0",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
@@ -38,6 +40,7 @@
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.4",
+    "@types/three": "^0.187.0",
     "angular-eslint": "~21.2",
     "eslint": "^9.39.5",
     "globals": "^17.14.0",

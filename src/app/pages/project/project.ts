@@ -53,8 +53,11 @@ import { TitleText } from '../../shared/title';
             @if (!p.link) {
               <p class="project-label">{{ 'project.noLink' | translate }}</p>
             }
-            @if (p.link || p.source) {
+            @if (p.link || p.source || p.demo) {
               <div class="btn-row">
+                @if (p.demo) {
+                  <a class="btn" [routerLink]="p.demo | langPath">{{ 'project.playDemo' | translate }}</a>
+                }
                 @if (p.link) {
                   <a class="btn" [href]="p.link" target="_blank" rel="noopener">
                     {{ linkLabel[p.kind] | translate }}

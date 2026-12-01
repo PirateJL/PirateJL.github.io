@@ -10,7 +10,7 @@ const eachLang = async () => LANGS.map((lang) => ({ lang }));
  * Other URLs get 404.html, the client-side app shell (`index.output` in angular.json).
  */
 export const serverRoutes: ServerRoute[] = [
-  ...[':lang', ':lang/about', ':lang/skills', ':lang/portfolio', ':lang/contact'].map(
+  ...[':lang', ':lang/about', ':lang/skills', ':lang/portfolio', ':lang/contact', ':lang/sail'].map(
     (path): ServerRoute => ({ path, renderMode: RenderMode.Prerender, getPrerenderParams: eachLang }),
   ),
   {

@@ -18,6 +18,8 @@ export interface Project {
   link?: string;
   /** Public source code repository. */
   source?: string;
+  /** Path of a playable demo on this site, without the language prefix (`sail/`). */
+  demo?: string;
   /** Translation key of an HTML text, rendered with [innerHTML]. */
   description: string;
   /** Image keys: `<slug>/<file>` in images/projects/. */
@@ -201,6 +203,7 @@ export const projects: Project[] = [
     kind: 'package',
     link: 'https://www.npmjs.com/package/archetype-ecs-lib',
     source: 'https://github.com/PirateJL/archetype-ecs-lib',
+    demo: 'sail/',
     description: 'project.desc.archetypeEcsLib',
     thumbnail: 'archetype-ecs-lib/favicon.png',
     gallery: images('archetype-ecs-lib', ['favicon.png', 'image.png']),

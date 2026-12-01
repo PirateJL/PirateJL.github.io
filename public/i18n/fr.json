@@ -83,6 +83,8 @@
     "homeTitle": "Jean-Laurent Duzant · Développeur Full-Stack",
     "portfolioDescription": "Projets de Jean-Laurent Duzant : Maarch Courrier, Maarch Parapheur, applications mobiles, jeux et paquets npm.",
     "portfolioTitle": "Le coffre au trésor · Jean-Laurent Duzant",
+    "sailDescription": "Un mini-jeu de voile en 3D, construit avec three.js et archetype-ecs-lib : lisez le vent, réglez la voile et passez cinq portes.",
+    "sailTitle": "Vents alizés, un mini-jeu de voile · Jean-Laurent Duzant",
     "skillsDescription": "Compétences, outils et expérience professionnelle de Jean-Laurent Duzant, développeur full-stack.",
     "skillsTitle": "Compétences · Jean-Laurent Duzant"
   },
@@ -132,6 +134,7 @@
     "next": "Image suivante",
     "noLink": "Pas encore de lien public. Ce trésor est encore enterré.",
     "openFull": "Ouvrir l'image {{n}} en taille réelle",
+    "playDemo": "Jouer à la démo",
     "prev": "Image précédente",
     "stack": "Construit avec",
     "viewApp": "Voir sur Google Play",
@@ -141,6 +144,59 @@
   },
   "role": {
     "fullStack": "Développeur Full-Stack"
+  },
+  "sail": {
+    "eyebrow": "Mini-jeu",
+    "title": "Vents alizés",
+    "lead": "Menez un petit sloop à travers cinq portes, le plus vite possible. Lisez le vent, réglez la voile et chassez les risées.",
+    "intro": "Barrez avec ← →, réglez la voile avec ↑ ↓. Sur téléphone, utilisez les boutons.",
+    "start": "Larguer les amarres",
+    "loading": "On hisse les voiles…",
+    "noWebgl": "Votre navigateur ne peut pas afficher de scène 3D : WebGL est désactivé ou non pris en charge.",
+    "paused": "En pause",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "fullscreen": "Plein écran",
+    "finished": "Arrivée !",
+    "newBest": "Nouveau record !",
+    "restart": "Repartir",
+    "canvasLabel": "Vue 3D : un petit voilier sur la mer, vu de l'arrière, avec des bouées et des îlots rocheux.",
+    "hud": {
+      "best": "Record {{time}}",
+      "distance": "{{m}} m jusqu'à la porte",
+      "gate": "Porte {{n}} sur {{total}}",
+      "gatePassed": "Porte {{n}} sur {{total}} passée !",
+      "go": "Partez ! Le chrono tourne.",
+      "gust": "Risée !",
+      "knots": "{{value}} nœuds",
+      "speed": "Vitesse",
+      "startGate": "Passez la porte dorée pour lancer le chrono",
+      "trim": "Voile choquée",
+      "wind": "Vent"
+    },
+    "state": {
+      "irons": "Face au vent : abattez",
+      "luffing": "La voile faseye : bordez (↑)",
+      "stalled": "Voile trop bordée : choquez (↓)",
+      "drawing": "La voile porte bien"
+    },
+    "touch": {
+      "port": "Tourner à gauche",
+      "starboard": "Tourner à droite",
+      "trimIn": "Border",
+      "easeOut": "Choquer"
+    },
+    "help": {
+      "title": "Comment naviguer",
+      "keys": "<li><kbd>←</kbd> <kbd>→</kbd> ou <kbd>Q</kbd> <kbd>D</kbd> : barrer.</li><li><kbd>↑</kbd> <kbd>↓</kbd> ou <kbd>Z</kbd> <kbd>S</kbd> : border ou choquer la voile.</li><li><kbd>Échap</kbd> ou <kbd>P</kbd> : pause.</li>",
+      "wind": "Impossible de remonter droit dans le vent. Quand l'étrave entre dans le secteur gris du cadran, la voile faseye et le bateau s'arrête. Pour remonter au vent, tirez des bords : naviguez à environ 45° du vent, puis virez de l'autre côté.",
+      "trim": "Réglez la voile selon le vent : bordée quand vous allez vers le vent, choquée quand le vent vient de l'arrière. Le message sous le cadran vous dit quand c'est juste. L'allure la plus rapide est vent de travers.",
+      "gusts": "Les zones sombres et ridées sur l'eau sont des risées. Passez dedans pour gagner de la vitesse."
+    },
+    "built": {
+      "title": "Comment c'est construit",
+      "body": "<p>Le jeu tourne sur <a href=\"/fr/projects/archetype-ecs-lib/\">Archetype ECS Lib</a>, mon entity component system pour TypeScript, et dessine avec three.js.</p><p>Le bateau, les bouées, les rochers et les risées sont des entités. Le vent, la navigation, la barre, la flottaison, les collisions et la course sont des systèmes, exécutés par phases par l'ordonnanceur de la bibliothèque. Les vagues sont calculées par la même formule sur la carte graphique et dans le système de flottaison : le bateau repose toujours sur l'eau que vous voyez.</p><p>three.js et le jeu ne se chargent qu'au clic sur « Larguer les amarres ».</p>"
+    }
   },
   "skills": {
     "body": "<p>J'ai terminé mes études à Paris et j'ai commencé à travailler en tant que développeur full-stack. Je suis curieux et à la recherche d'expérience dans le développement d'applications avec des personnes exceptionnelles.<br><br>Actuellement, je crée des applications et des sites Web réactifs et performants, faciles à utiliser et construits selon les meilleures pratiques. Le développement mobile est ma principale expertise, Android Studio, Java, React Native, JS, en créant des applications conviviales en ligne et hors ligne.<br><br>Dans mon travail actuel, je fais partie d'une équipe de 4 personnes (moi compris) travaillant sur le développement et la maintenance de 2 produits open source, <a href=\"https://www.xelians.fr/nos-solutions/maarch-courrier\" target=\"_blank\">MaarchCourrier </a> et <a href=\"https://www.xelians.fr/nos-solutions/parapheur-electronique\" target=\"_blank\">MaarchParapheur</a>.<br><br>Visitez mon <a href=\"https://www.linkedin.com/in/jean-laurent-duzant-580287171\" target=\"_blank\">profil LinkedIn</a> pour plus de détails ou <a href=\"/fr/contact/\">contactez-moi</a>.</p>",
